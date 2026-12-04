@@ -93,8 +93,15 @@ nav a:hover::after{transform:scaleX(1)}
 .seal img{width:112px;height:112px}
 .visual .cap{position:absolute;right:28px;bottom:26px;text-align:right;font-size:14px;color:rgba(255,255,255,.8)}
 .visual .cap em{display:block;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-l)}
+.snow{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-24px;animation:fall linear infinite;will-change:transform}
+.flake i{display:block;font-style:normal;color:#fff;animation:sway ease-in-out infinite alternate;text-shadow:0 0 6px rgba(255,255,255,.6)}
+.flake i.dot{width:var(--d);height:var(--d);border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7)}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(var(--h,900px))}}
+@keyframes sway{from{transform:translateX(calc(var(--sx) * -1)) rotate(-20deg)}to{transform:translateX(var(--sx)) rotate(25deg)}}
 </style>
 <section class="hero">
+  <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div>
       <span class="season"><i></i>2027 겨울방학 초·중등 특강 모집 중</span>
@@ -429,5 +436,35 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
 </footer>
 
 <a class="fab" href="tel:01098797121"><img src="assets/ablei_call.png" alt="">상담 전화</a>
+<script>
+{
+  const box=document.getElementById('snow');
+  if(box){
+    const make=()=>{
+      box.innerHTML='';
+      const H=box.parentElement.offsetHeight+60;
+      const n=window.innerWidth<700?28:55;
+      for(let k=0;k<n;k++){
+        const f=document.createElement('span');f.className='flake';
+        const i=document.createElement('i');
+        const star=Math.random()<.45;
+        if(star){i.textContent='❄';i.style.fontSize=(10+Math.random()*14).toFixed(1)+'px';}
+        else{i.className='dot';i.style.setProperty('--d',(2+Math.random()*4).toFixed(1)+'px');}
+        f.style.left=(Math.random()*100).toFixed(2)+'%';
+        f.style.opacity=(.35+Math.random()*.55).toFixed(2);
+        f.style.setProperty('--h',H+'px');
+        const dur=10+Math.random()*14;
+        f.style.animationDuration=dur.toFixed(1)+'s';
+        f.style.animationDelay=(-Math.random()*dur).toFixed(1)+'s';
+        i.style.setProperty('--sx',(8+Math.random()*26).toFixed(0)+'px');
+        i.style.animationDuration=(2.5+Math.random()*3).toFixed(1)+'s';
+        f.appendChild(i);box.appendChild(f);
+      }
+    };
+    make();
+    let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(make,300)});
+  }
+}
+</script>
 </body>
 </html>
