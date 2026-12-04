@@ -4,264 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>에이블학원 | 초·중·고 수학 · 중·고 영어</title>
-<meta name="description" content="배움에 정성을, 성장에 진심을. 동대문구 전농동 초·중·고 수학, 중·고 영어 에이블학원 × 관리형북까페 메이드북까페">
+<meta name="description" content="배움에 정성을, 성장에 진심을. 수학과 영어 기초 개념부터 공부 습관까지, 가능을 완성하는 곳 에이블학원 × 관리형북까페 메이드북까페">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap">
 <style>
+/* 모던 럭셔리: 넓은 여백, 얇은 골드 헤어라인, 남색·아이보리 2색 + 레드 포인트, 에이블 삼각형 라인 모티프 */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@font-face{font-family:'GS';font-weight:300;src:local('Gmarket Sans TTF Light'),url('assets/fonts/GmarketSansLight.woff2') format('woff2');font-display:swap;}
-@font-face{font-family:'GS';font-weight:500;src:local('Gmarket Sans TTF Medium'),url('assets/fonts/GmarketSansMedium.woff2') format('woff2');font-display:swap;}
-@font-face{font-family:'GS';font-weight:700;src:local('Gmarket Sans TTF Bold'),url('assets/fonts/GmarketSansBold.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'GS';font-weight:300;src:local('Gmarket Sans TTF Light'),url('assets/fonts/GmarketSansLight.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'GS';font-weight:500;src:local('Gmarket Sans TTF Medium'),url('assets/fonts/GmarketSansMedium.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'GS';font-weight:700;src:local('Gmarket Sans TTF Bold'),url('assets/fonts/GmarketSansBold.woff2') format('woff2');font-display:swap}
 :root{
-  --navy:#18264F; --navy2:#22336A; --red:#C8102E; --blue:#2D5BC4;
-  --gold:#B08D57; --gold-l:#D9C29A; --cream:#FAF7F1; --ivory:#F3EEE4; --ink:#1E2333; --mute:#6B7083;
-  --serif:'Cormorant Garamond',serif; --gs:'GS','Gmarket Sans TTF Medium',sans-serif;
-  --w:1180px;
+  --ink:#0E1630;--navy:#18264F;--red:#C8102E;--gold:#B0915F;--gold-l:#D6BF94;
+  --ivory:#F6F3ED;--paper:#FFFFFF;--mute:#6E7385;--line:rgba(24,38,79,.12);
+  --lv-e:#EFE4CC;--lv-m:#D9C29A;--lv-h:#B89865;
+  --serif:'Cormorant Garamond',serif;--w:1200px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--gs);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'GS','Gmarket Sans TTF Medium',sans-serif;font-weight:300;color:var(--ink);background:var(--paper);line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
-.eyebrow{font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;letter-spacing:.04em;color:var(--gold)}
-.eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
-.sec{padding:120px 0}
-.sec-head{text-align:center;margin-bottom:64px}
-.sec-head .eyebrow::after{content:'';display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-left:12px}
-.sec-head h2{font-weight:700;font-size:38px;color:var(--navy);margin-top:14px;letter-spacing:-.02em;line-height:1.35}
-.sec-head h2 em{font-style:normal;color:var(--red)}
-.sec-head p{color:var(--mute);margin-top:14px;font-size:16px}
-
-/* header */
-header{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(176,141,87,.35)}
-.hd{display:flex;align-items:center;justify-content:space-between;height:84px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:46px;height:46px}
-.brand b{font-weight:700;font-size:21px;color:var(--navy);letter-spacing:-.02em;display:block;line-height:1.1}
-.brand small{font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.28em;color:var(--gold)}
-nav ul{display:flex;gap:34px;list-style:none}
-nav a{font-weight:500;font-size:15px;color:var(--navy);position:relative;padding:6px 0}
-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:.3s}
-nav a:hover::after{transform:scaleX(1)}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:15px;padding:15px 28px;border-radius:999px;transition:.25s}
-.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(200,16,46,.6)}
-.btn-red:hover{transform:translateY(-2px)}
-.btn-line{border:1px solid var(--gold-l);color:#fff}
-.btn-line:hover{background:rgba(255,255,255,.08)}
-.hd .btn{padding:11px 22px;font-size:14px;background:var(--navy);color:#fff}
-
-/* hero */
-.hero{position:relative;background:radial-gradient(120% 90% at 80% 30%,#2A3D7A 0%,var(--navy) 55%,#111B3A 100%);color:#fff;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:28px;border:1px solid rgba(217,194,154,.28);pointer-events:none}
-.hero-in{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:640px;gap:40px;position:relative}
-.season{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold-l);color:var(--gold-l);border-radius:999px;padding:8px 18px;font-size:13px;font-weight:500;letter-spacing:.02em}
-.season i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.25)}
-.hero .eyebrow{display:block;margin-top:34px;color:var(--gold-l)}
-.hero .eyebrow::before{background:var(--gold-l)}
-.hero h1{font-weight:700;font-size:58px;line-height:1.25;letter-spacing:-.035em;margin-top:14px}
-.hero h1 span{color:var(--gold-l)}
-.hero p.lead{font-size:18px;color:rgba(255,255,255,.78);margin-top:22px;max-width:480px}
-.hero .cta{display:flex;gap:14px;margin-top:40px}
-.hero-art{position:relative;height:560px;display:flex;align-items:flex-end;justify-content:center}
-.hero-art .ring{position:absolute;width:440px;height:440px;border-radius:50%;bottom:50px;background:radial-gradient(circle at 50% 40%,#FFFDF8,#F1E8D6);box-shadow:0 0 0 1px var(--gold-l),0 0 0 14px rgba(217,194,154,.12),0 40px 80px -30px rgba(0,0,0,.6)}
-.hero-art .tri{position:absolute;bottom:120px;width:300px;opacity:.10}
-.hero-art img.ablei{position:relative;width:360px;margin-bottom:40px;filter:drop-shadow(0 24px 30px rgba(10,20,50,.35))}
-.hero-art .tag{position:absolute;background:#fff;color:var(--navy);border-radius:14px;padding:12px 18px;font-size:14px;font-weight:500;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
-.hero-art .tag b{color:var(--red);font-weight:700}
-.hero-art .t1{top:90px;left:0}
-.hero-art .t2{top:190px;right:-10px}
-.snow{position:absolute;inset:0;pointer-events:none}
-.snow span{position:absolute;color:rgba(255,255,255,.35);font-size:14px;animation:fall linear infinite}
-@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(700px)}}
-
-/* division strip */
-.strip{background:#fff;border-bottom:1px solid var(--ivory)}
-.strip-in{display:grid;grid-template-columns:repeat(3,1fr)}
-.strip a{display:flex;align-items:center;gap:18px;padding:30px 34px;border-right:1px solid var(--ivory);transition:.25s}
-.strip a:last-child{border-right:0}
-.strip a:hover{background:var(--cream)}
-.strip .lv{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.18em;color:var(--gold);width:84px}
-.strip b{font-weight:700;color:var(--navy);font-size:19px;display:block}
-.strip small{color:var(--mute);font-size:14px}
-.strip .main{position:relative}
-.strip .main::after{content:'주력';position:absolute;top:18px;right:24px;font-size:11px;font-weight:500;color:#fff;background:var(--red);padding:3px 9px;border-radius:999px}
-
-/* philosophy */
-.able-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.able-card{background:#fff;border:1px solid #ECE4D4;border-radius:22px;padding:42px 30px 36px;text-align:center;position:relative;transition:.3s}
-.able-card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(24,38,79,.35)}
-.able-card .L{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;color:var(--navy)}
-.able-card .L::first-letter{color:var(--red)}
-.able-card .en{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold);margin-top:8px}
-.able-card hr{width:28px;border:0;border-top:1px solid var(--gold-l);margin:18px auto}
-.able-card b{font-weight:700;font-size:19px;color:var(--navy)}
-.able-card p{font-size:14.5px;color:var(--mute);margin-top:8px}
-
-/* programs */
-.programs{background:#fff}
-.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.pg{border-radius:26px;overflow:hidden;background:var(--cream);border:1px solid #EEE6D6;display:flex;flex-direction:column;transition:.3s}
-
-.pg-top{padding:38px 34px 30px;color:#fff;position:relative;overflow:hidden}
-.pg-top::after{content:'';position:absolute;right:-40px;bottom:-70px;width:200px;height:200px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
-.pg-top .lv{font-family:var(--serif);font-style:italic;font-size:19px;opacity:.85}
-.pg-top h3{font-weight:700;font-size:28px;margin-top:6px;letter-spacing:-.02em}
-.pg-top .who{display:inline-block;margin-top:14px;font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px}
-.pg.math .pg-top{background:linear-gradient(135deg,#2D5BC4,#1C3B8C)}
-.pg.eng .pg-top{background:linear-gradient(135deg,#D7263D,#9E0D24)}
-.pg-body{padding:14px 34px 30px;flex:1;display:flex;flex-direction:column}
-.lvrow{display:grid;grid-template-columns:64px 1fr 24px;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid #E9E0CF;transition:.25s;position:relative}
-.lvrow:hover{padding-left:6px}
-.lvrow .lvb{width:56px;height:56px;border-radius:50%;border:1px solid var(--gold-l);display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--navy);background:#fff}
-.lvrow b{font-weight:700;font-size:18px;color:var(--navy);display:block}
-.lvrow small{color:var(--mute);font-size:14.5px}
-.lvrow i{font-style:normal;color:var(--gold)}
-.lvrow.main b::after{content:'주력';margin-left:8px;vertical-align:2px;font-size:11px;font-weight:500;color:#fff;background:var(--red);padding:2px 8px;border-radius:999px}
-.pg.math .lvrow.main .lvb{background:var(--blue);color:#fff;border-color:var(--blue)}
-.pg.eng .lvrow.main .lvb{background:var(--red);color:#fff;border-color:var(--red)}
-.pt{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:8px}
-.pt span{display:block;background:#fff;border:1px solid #F0D9DC;border-radius:12px;padding:11px 16px;font-weight:500;font-size:14.5px;color:var(--red)}
-.pt span::before{content:'✓';margin-right:8px}
-.sub-row{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
-.sub{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid #E9E0CF;border-radius:20px;padding:26px 34px;background:var(--cream)}
-.sub b{font-weight:700;color:var(--navy);font-size:18px}
-.sub small{display:block;color:var(--mute);font-size:14px}
-.sub .arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold-l);display:grid;place-items:center;color:var(--gold);flex:none}
-
-/* teachers */
-.tc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;max-width:820px;margin:0 auto}
-.tc{background:#fff;border-radius:26px;border:1px solid #ECE4D4;overflow:hidden;text-align:center}
-.tc .ph{background:linear-gradient(180deg,#FFFFFF,#F1F4FB);height:380px;display:flex;align-items:flex-end;justify-content:center;position:relative}
-.tc .ph::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:200px solid rgba(24,38,79,.05)}
-.tc .ph img{height:360px;position:relative;mix-blend-mode:multiply}
-.tc .info{padding:26px 24px 30px;border-top:1px solid #EFE8DA}
-.tc .role{font-size:13px;font-weight:500;color:#fff;background:var(--navy);display:inline-block;padding:4px 14px;border-radius:999px}
-.tc.r .role{background:var(--red)}
-.tc.o .role{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-.tc b{display:block;font-weight:700;font-size:20px;color:var(--navy);margin-top:12px}
-.tc p{font-size:14.5px;color:var(--mute);margin-top:4px}
-
-/* jeongseong gallery */
-.js{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.js .sec-head h2{color:#fff}
-.js .sec-head p{color:rgba(255,255,255,.65)}
-.gal{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px}
-.gal figure{border-radius:22px;overflow:hidden;position:relative;height:380px}
-.gal img{width:100%;height:100%;object-fit:cover;object-position:left center;transition:.6s}
-.gal figure:hover img{transform:scale(1.05)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(10,16,40,.85));font-size:15px}
-.gal figcaption b{display:block;font-weight:700;font-size:18px}
-.quote{text-align:center;margin-top:70px;font-weight:700;font-size:30px;letter-spacing:-.02em}
-.quote span{color:var(--gold-l)}
-.quote small{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;color:var(--gold-l);margin-top:10px;letter-spacing:.04em}
-
-/* made */
-.made-in{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
-.made-ph{border-radius:28px;overflow:hidden;position:relative;box-shadow:0 40px 70px -40px rgba(24,38,79,.5)}
-.made-ph>img{width:100%;height:420px;object-fit:cover}
-.made-ph .badge img{width:100%;height:auto}
-.made-ph .badge{position:absolute;right:-1px;bottom:-1px;width:150px;background:var(--cream);border-top-left-radius:28px;padding:12px}
-.made-txt .eyebrow{color:var(--red)} .made-txt .eyebrow::before{background:var(--red)}
-.made-txt h2{font-weight:700;font-size:36px;color:var(--navy);margin-top:14px;line-height:1.35;letter-spacing:-.02em}
-.made-txt h2 em{font-style:normal;color:var(--red)}
-.made-txt p{color:var(--mute);margin-top:18px}
-.made-txt ul{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.made-txt li{background:#fff;border:1px solid #ECE4D4;border-radius:14px;padding:14px 18px;font-weight:500;font-size:15px;color:var(--navy)}
-
-/* news */
-.news{background:#fff}
-.nw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.nw{border:1px solid #ECE4D4;border-radius:22px;padding:30px;background:var(--cream);transition:.3s;display:flex;flex-direction:column;gap:14px;min-height:220px}
-.nw:hover{border-color:var(--gold-l);transform:translateY(-4px)}
-.nw .cat{font-size:12.5px;font-weight:500;color:var(--gold);letter-spacing:.04em}
-.nw b{font-weight:700;font-size:19px;color:var(--navy);line-height:1.45}
-.nw .go{margin-top:auto;font-size:14px;color:var(--mute)}
-.center{text-align:center;margin-top:44px}
-.btn-navy{border:1px solid var(--navy);color:var(--navy)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 40px}
+.sec{padding:140px 0}
+.label{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-style:italic;font-size:21px;color:var(--gold)}
+.label::before{content:'';width:40px;height:1px;background:var(--gold)}
+.h2{font-weight:300;font-size:44px;line-height:1.35;letter-spacing:-.035em;color:var(--navy);margin-top:18px}
+.h2 b{font-weight:700}
+.lead{color:var(--mute);font-size:16.5px;margin-top:18px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;padding:17px 32px;border-radius:12px;border:2px solid transparent;transition:.25s;white-space:nowrap}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-red:hover{background:#A90D26;border-color:#A90D26}
+.btn-gold{border-color:var(--gold-l);color:#fff}
+.btn-gold:hover{background:rgba(214,191,148,.12)}
+.btn-navy{border-color:var(--navy);color:var(--navy)}
 .btn-navy:hover{background:var(--navy);color:#fff}
-
-/* contact */
-.contact{background:linear-gradient(180deg,var(--cream),var(--ivory))}
-.ct-box{background:#fff;border-radius:32px;border:1px solid #E6DCC8;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;box-shadow:0 40px 80px -50px rgba(24,38,79,.4)}
-.ct-l{padding:60px 60px}
-.ct-l h2{font-weight:700;font-size:34px;color:var(--navy);margin-top:12px;letter-spacing:-.02em}
-.ct-list{margin-top:34px;display:grid;gap:18px}
-.ct-list div{display:grid;grid-template-columns:90px 1fr;align-items:baseline;border-bottom:1px solid #F0E9DB;padding-bottom:16px}
-.ct-list dt{font-family:var(--serif);font-weight:600;letter-spacing:.2em;font-size:14px;color:var(--gold)}
-.ct-list dd{font-weight:500;font-size:17px;color:var(--navy)}
-.ct-list dd small{display:block;font-weight:300;font-size:14px;color:var(--mute)}
-.ct-l .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
-.ct-r{background:var(--navy);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:40px;text-align:center}
-.ct-r::before{content:'';position:absolute;inset:20px;border:1px solid rgba(217,194,154,.3);border-radius:20px}
-.ct-r img{width:230px;position:relative}
-.ct-r b{font-weight:700;font-size:24px;margin-top:10px;position:relative}
-.ct-r p{color:rgba(255,255,255,.7);font-size:15px;position:relative;margin-top:6px}
-
-/* footer */
-footer{background:#0F1734;color:rgba(255,255,255,.6);padding:50px 0 34px;font-size:14px}
-.ft{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
-.ft .brand b{color:#fff}
-.ft .brand img{background:#fff;border-radius:50%;padding:3px}
-.ft p{margin-top:14px;line-height:1.9}
-.motto{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:22px;font-size:14px}
-.motto b{color:#fff;font-weight:700}
-.abl{font-family:var(--serif);font-weight:600;letter-spacing:.18em}
-.abl i{font-style:normal;color:var(--red)}
-
-.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;border-radius:999px;padding:14px 22px 14px 14px;font-weight:500;box-shadow:0 16px 30px -10px rgba(200,16,46,.6)}
-.fab img{width:40px;height:40px;border-radius:50%;background:#fff}
-
-@media(max-width:960px){
-  nav{display:none}
-  .wrap{padding:0 22px}
-  .sec{padding:80px 0}
-  .sec-head h2{font-size:28px}
-  .hero-in{grid-template-columns:1fr;min-height:auto;padding:70px 0 0;text-align:center}
-  .hero h1{font-size:38px}
-  .hero p.lead{margin:18px auto 0;font-size:16px}
-  .hero .cta{justify-content:center;flex-wrap:wrap}
-  .hero-art{height:420px}
-  .hero-art .ring{width:320px;height:320px}
-  .hero-art img.ablei{width:260px}
-  .hero-art .tag{font-size:12px;padding:9px 13px}
-  .hero-art .t1{top:40px;left:4px}
-  .hero-art .t2{top:110px;right:4px}
-  .hero::before{inset:12px}
-  .hero-in{padding:56px 10px 0}
-  .hero p.lead br{display:none}
-  .hd{height:68px}
-  .brand img{width:38px;height:38px}
-  .brand b{font-size:18px}
-  .brand small{font-size:10px;letter-spacing:.2em;white-space:nowrap}
-  .hd .btn .pc{display:none}
-  .hd .btn{padding:10px 18px}
-  .season{font-size:12px}
-  .hero .cta .btn{padding:13px 22px;font-size:14px}
-  .fab{right:14px;bottom:14px;padding:10px 16px 10px 10px;font-size:14px}
-  .fab img{width:32px;height:32px}
-  .strip-in,.able-grid,.pg-grid,.tc-grid,.nw-grid,.sub-row,.gal,.made-in,.ct-box{grid-template-columns:1fr}
-  .able-grid{grid-template-columns:1fr 1fr}
-  .strip-in{grid-template-columns:repeat(3,1fr)}
-  .strip a{flex-direction:column;align-items:flex-start;gap:4px;padding:18px 14px;border-right:1px solid var(--ivory)}
-  .strip .lv{width:auto;font-size:11px}
-  .strip b{font-size:16px}
-  .strip small{font-size:12px}
-  .strip .main::after{top:auto;bottom:14px;right:10px;font-size:10px;padding:2px 7px}
-  .able-card{padding:30px 14px 26px}
-  .able-card .L{font-size:50px}
-  .able-card p{font-size:13px}
-  .able-card p br{display:none}
-  .gal figure{height:260px}
-  .ct-l{padding:40px 28px}
-  .quote{font-size:22px}
-  .made-txt h2{font-size:28px}
-  .motto{flex-direction:column;gap:6px}
-}
 </style>
 </head>
 <body>
 
+<style>
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:42px;height:42px}
+.brand b{display:block;font-weight:700;font-size:20px;color:var(--navy);letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.brand small{display:block;font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.3em;color:var(--gold);white-space:nowrap}
+nav ul{display:flex;gap:36px;list-style:none}
+nav a{font-weight:500;font-size:15px;color:var(--navy);white-space:nowrap;position:relative;padding:6px 0}
+nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:.3s}
+nav a:hover::after{transform:scaleX(1)}
+.hd-call{font-weight:500;font-size:15px;color:var(--navy);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.hd-call span{font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+@media(max-width:1200px){nav ul{gap:22px}nav a{font-size:14px}}
+@media(max-width:1060px){nav{display:none}}
+</style>
 <header>
   <div class="wrap hd">
     <a href="#" class="brand"><img src="assets/logo.png" alt="에이블학원 로고"><span><b>에이블학원</b><small>ABLE ACADEMY</small></span></a>
@@ -273,183 +69,357 @@ footer{background:#0F1734;color:rgba(255,255,255,.6);padding:50px 0 34px;font-si
       <li><a href="#made">메이드북까페</a></li>
       <li><a href="#news">공지사항</a></li>
     </ul></nav>
-    <a class="btn" href="tel:0233947121">상담<span class="pc"> 02-3394-7121</span></a>
+    <a class="hd-call" href="tel:0233947121"><span>TEL</span>02-3394-7121</a>
   </div>
 </header>
 
-<!-- HERO -->
+<style>
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(70% 80% at 85% 20%,rgba(59,84,160,.35),transparent 60%);pointer-events:none}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;padding:110px 40px 170px;position:relative;z-index:1}
+.season{display:inline-flex;align-items:center;gap:12px;border:2px solid var(--gold-l);color:var(--gold-l);border-radius:999px;padding:12px 26px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.season i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.28)}
+.hero h1{font-weight:300;font-size:68px;line-height:1.22;letter-spacing:-.045em;margin-top:40px}
+.hero h1 b{font-weight:700;color:var(--gold-l)}
+.hero .hsub{font-size:18px;color:rgba(255,255,255,.66);margin-top:28px;line-height:1.85}
+.hero .hsub b{font-weight:500;color:#fff;white-space:nowrap}
+.hero .cta{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap}
+.visual{position:relative;height:560px}
+.visual .ph{position:absolute;inset:0 0 0 70px;border-radius:4px;overflow:hidden}
+.visual .ph img{width:100%;height:100%;object-fit:cover;object-position:center 50%}
+
+.visual .frame{position:absolute;inset:-22px -22px 22px 92px;border:1px solid rgba(214,191,148,.55);border-radius:4px;pointer-events:none}
+.seal{position:absolute;left:0;bottom:-44px;width:150px;height:150px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(214,191,148,.5),0 24px 40px -20px rgba(0,0,0,.6)}
+.seal img{width:112px;height:112px}
+.visual .cap{position:absolute;right:28px;bottom:26px;text-align:right;font-size:14px;color:rgba(255,255,255,.8)}
+.visual .cap em{display:block;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-l)}
+</style>
 <section class="hero">
-  <div class="snow" id="snow"></div>
   <div class="wrap hero-in">
     <div>
       <span class="season"><i></i>2027 겨울방학 초·중등 특강 모집 중</span>
-      <span class="eyebrow">Elementary &amp; Middle School</span>
-      <h1>배움에 <span>정성</span>을,<br>성장에 <span>진심</span>을.</h1>
-      <p class="lead">초·중·고 수학, 중·고 영어. 기초 개념부터 공부 습관까지.<br>에이블 선생님들이 한 명 한 명 끝까지 함께합니다.</p>
+      <h1>배움에 <b>정성</b>을,<br>성장에 <b>진심</b>을.</h1>
+      <p class="hsub">수학과 영어 기초 개념부터 공부 습관까지 <br><b>가능을 완성하는 곳</b>, 바로 <b>에이블학원</b>입니다.</p>
       <div class="cta">
         <a class="btn btn-red" href="tel:01098797121">레벨테스트 · 상담 예약</a>
-        <a class="btn btn-line" href="#contact">오시는 길</a>
+        <a class="btn btn-gold" href="#contact">오시는 길</a>
       </div>
     </div>
-    <div class="hero-art">
-      <div class="ring"></div>
-      <img class="ablei" src="assets/ablei.png" alt="에이블 마스코트 이블이">
-      <div class="tag t1">초 · 중 · 고 <b>수학</b></div>
-      <div class="tag t2">중 · 고 <b>영어</b> · 어법에 강한 에이블</div>
+    <div class="visual">
+      <div class="frame"></div>
+      <div class="ph"><img src="assets/p_glass_center.jpg" alt="에이블학원 입구 유리창 디자인"></div>
     </div>
   </div>
 </section>
 
-<!-- DIVISION STRIP -->
-<section class="strip">
-  <div class="wrap strip-in">
-    <a href="#programs" class="main"><span class="lv">ELEM.</span><span><b>초등부</b><small>수학</small></span></a>
-    <a href="#programs" class="main"><span class="lv">MIDDLE</span><span><b>중등부</b><small>수학 · 영어</small></span></a>
-    <a href="#programs"><span class="lv">HIGH</span><span><b>고등부</b><small>수학 · 영어 · 입시</small></span></a>
-  </div>
+<style>
+.levels{position:relative;z-index:2;margin-top:-84px}
+.lv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:6px;box-shadow:0 40px 70px -40px rgba(14,22,48,.55)}
+.lvbox{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:36px 36px 32px;color:var(--navy);min-height:168px;position:relative;transition:.3s}
+.lvbox:first-child{border-radius:6px 0 0 6px}.lvbox:last-child{border-radius:0 6px 6px 0}
+.lvbox.e{background:linear-gradient(120deg,#F7F0E1 0%,#E9D9B8 100%)}.lvbox.m{background:linear-gradient(120deg,#E6D3AD 0%,#CDB07F 100%)}.lvbox.h{background:linear-gradient(120deg,#C9AA77 0%,#A2814F 100%)}
+.lvbox::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 45%);pointer-events:none;border-radius:inherit}
+.lvbox:hover{filter:brightness(1.04)}
+.lvbox b{display:block;font-weight:700;font-size:28px;letter-spacing:-.03em}
+.chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chips em{font-style:normal;font-weight:700;font-size:15px;padding:7px 16px;border-radius:8px;background:var(--navy);color:#fff;box-shadow:0 6px 14px -8px rgba(14,22,48,.6)}
+.lvbox i{font-style:normal;font-size:22px;color:var(--navy);transition:.3s}
+.lvbox:hover i{transform:translateX(6px)}
+</style>
+<section class="levels">
+  <div class="wrap"><div class="lv-grid">
+    <a href="#programs" class="lvbox e"><span><b>초등부</b><span class="chips"><em>수학</em></span></span><i>→</i></a>
+    <a href="#programs" class="lvbox m"><span><b>중등부</b><span class="chips"><em>수학</em><em>영어</em></span></span><i>→</i></a>
+    <a href="#programs" class="lvbox h"><span><b>고등부</b><span class="chips"><em>수학</em><em>영어</em><em>입시</em></span></span><i>→</i></a>
+  </div></div>
 </section>
 
-<!-- ABLE -->
+<style>
+.able-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:end}
+.able-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:80px;border-top:1px solid var(--navy)}
+.ab{padding:44px 34px 10px 0;border-right:1px solid var(--line);margin-right:34px}
+.ab:last-child{border-right:0;margin-right:0}
+.ab .L{font-family:var(--serif);font-weight:500;font-size:84px;line-height:.9;color:var(--navy)}
+.ab .L span{color:var(--red)}
+.ab .en{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-top:14px}
+.ab b{display:block;font-weight:700;font-size:20px;color:var(--navy);margin-top:22px}
+.ab p{font-size:15px;color:var(--mute);margin-top:8px}
+</style>
 <section class="sec" id="able">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Able Philosophy</span>
-      <h2>할 수 있음을 <em>정성</em>으로<br>함께 해내는 공간</h2>
+    <div class="able-top">
+      <div><span class="label">Able Philosophy</span><h2 class="h2">할 수 있음을 <b>정성</b>으로<br>함께 해내는 공간</h2></div>
+      <p class="lead">목표를 세우고, 기초를 다지고, 습관을 만들고, 끝내 성취하는 경험까지. 에이블의 네 글자에는 우리가 아이와 함께 걷는 순서가 담겨 있습니다.</p>
     </div>
-    <div class="able-grid">
-      <div class="able-card"><div class="L">A</div><div class="en">Aim</div><hr><b>목표 세우기</b><p>내 아이에게 맞는 <br>분명한 목표에서 시작합니다</p></div>
-      <div class="able-card"><div class="L">B</div><div class="en">Build</div><hr><b>기초 다지기</b><p>흔들리지 않는 개념과 <br>기본기를 쌓습니다</p></div>
-      <div class="able-card"><div class="L">L</div><div class="en">Learn</div><hr><b>습관 만들기</b><p>매일 공부하는 흐름이 <br>몸에 익도록 이끕니다</p></div>
-      <div class="able-card"><div class="L">E</div><div class="en">Excel</div><hr><b>성취하기</b><p>노력이 결과로 이어지는 <br>경험을 만듭니다</p></div>
+    <div class="able-row">
+      <div class="ab"><div class="L"><span>A</span></div><div class="en">Aim</div><b>목표 세우기</b><p>내 아이에게 맞는 분명한 목표에서 시작합니다</p></div>
+      <div class="ab"><div class="L"><span>B</span></div><div class="en">Build</div><b>기초 다지기</b><p>흔들리지 않는 개념과 기본기를 쌓습니다</p></div>
+      <div class="ab"><div class="L"><span>L</span></div><div class="en">Learn</div><b>습관 만들기</b><p>매일 공부하는 흐름이 몸에 익도록 이끕니다</p></div>
+      <div class="ab"><div class="L"><span>E</span></div><div class="en">Excel</div><b>성취하기</b><p>노력이 결과로 이어지는 경험을 만듭니다</p></div>
     </div>
   </div>
 </section>
 
-<!-- PROGRAMS -->
+<style>
+.programs{background:var(--ivory)}
+.pg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:70px}
+.pg{background:var(--paper);border-radius:16px;padding:48px 46px 40px;position:relative;border:2.5px solid var(--navy)}
+.pg.eng{border-color:var(--red)}
+.pg-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:26px;border-bottom:1px solid var(--navy)}
+.pg-h h3{font-weight:700;font-size:30px;color:var(--navy);letter-spacing:-.03em}
+.pg-h span{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--gold)}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);transition:.25s}
+a.row:hover{padding-left:8px}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--navy)}
+.dot.e{background:linear-gradient(135deg,#F7F0E1,#E6D3AD)}.dot.m{background:linear-gradient(135deg,#E6D3AD,#C9AA77)}.dot.h{background:linear-gradient(135deg,#C9AA77,#A2814F)}
+.dot.v{background:#fff;color:var(--red);border:1px solid #E9C2C8}
+.row b{display:block;font-weight:700;font-size:18px;color:var(--navy)}
+.row small{font-size:14.5px;color:var(--mute)}
+.row i{font-style:normal;color:var(--gold)}
+.sub-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 46px;border:1px solid rgba(24,38,79,.18);border-radius:6px;transition:.25s}
+.sub:hover{background:var(--paper)}
+.sub small{display:block;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold)}
+.sub b{font-weight:700;font-size:19px;color:var(--navy)}
+.sub i{font-style:normal;color:var(--navy);font-size:20px}
+</style>
 <section class="sec programs" id="programs">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Programs</span>
-      <h2>초·중등 <em>기초</em>부터 고등 실력까지</h2>
-      <p>학년과 과목마다 담당 선생님이 직접 수업하고 관리합니다.</p>
-    </div>
+    <span class="label">Programs</span>
+    <h2 class="h2">초·중등 <b>기초</b>부터<br>고등 <b>실력</b>까지</h2>
     <div class="pg-grid">
       <div class="pg math">
-        <div class="pg-top"><span class="lv">Able Math</span><h3>에이블 수학</h3><span class="who">초등 · 중등 · 고등</span></div>
-        <div class="pg-body">
-          <a class="lvrow main" href="#"><span class="lvb">초등</span><span><b>초등 수학</b><small>개념 이해와 연산 습관, 중등 연계 준비</small></span><i>→</i></a>
-          <a class="lvrow main" href="#"><span class="lvb">중등</span><span><b>중등 수학</b><small>학교별 내신 대비와 선행의 균형</small></span><i>→</i></a>
-          <a class="lvrow" href="#"><span class="lvb">고등</span><span><b>고등 수학</b><small>내신 · 수능까지 이어지는 실력</small></span><i>→</i></a>
-        </div>
+        <div class="pg-h"><h3>에이블 수학</h3><span>Mathematics</span></div>
+        <a class="row" href="#"><span class="dot e">초등</span><span><b>초등 수학</b><small>개념 이해와 연산 습관, 중등 연계 준비</small></span><i>→</i></a>
+        <a class="row" href="#"><span class="dot m">중등</span><span><b>중등 수학</b><small>학교별 내신 대비와 선행의 균형</small></span><i>→</i></a>
+        <a class="row" href="#"><span class="dot h">고등</span><span><b>고등 수학</b><small>내신 · 수능까지 이어지는 실력</small></span><i>→</i></a>
       </div>
       <div class="pg eng">
-        <div class="pg-top"><span class="lv">Able English</span><h3>에이블 영어</h3><span class="who">중등 · 고등</span></div>
-        <div class="pg-body">
-          <a class="lvrow main" href="#"><span class="lvb">중등</span><span><b>중등 영어</b><small>예비중1부터, 문법 · 어휘 기초 완성</small></span><i>→</i></a>
-          <a class="lvrow" href="#"><span class="lvb">고등</span><span><b>고등 영어</b><small>예비고3까지, 내신과 수능 독해</small></span><i>→</i></a>
-          <div class="pt"><span>어법에 강한 에이블 영어</span><span>우쌤의 어휘 마스터링</span></div>
-        </div>
+        <div class="pg-h"><h3>에이블 영어</h3><span>English</span></div>
+        <a class="row" href="#"><span class="dot m">중등</span><span><b>중등 영어</b><small>예비중1부터, 문법 · 어휘 기초 완성</small></span><i>→</i></a>
+        <a class="row" href="#"><span class="dot h">고등</span><span><b>고등 영어</b><small>예비고3까지, 내신과 수능 독해</small></span><i>→</i></a>
+        <div class="row"><span class="dot v">어휘</span><span><b>우쌤의 어휘 마스터링</b><small>중·고 공통, 단어부터 탄탄하게</small></span><i></i></div>
       </div>
     </div>
     <div class="sub-row">
-      <a class="sub" href="#"><span><small>Able 입시</small><b>에이블 입시 · 약식논술</b></span><span class="arrow">→</span></a>
-      <a class="sub" href="#made"><span><small>관리형북까페</small><b>메이드북까페 학습 관리</b></span><span class="arrow">→</span></a>
+      <a class="sub" href="#"><span><small>Admission</small><b>에이블 입시 · 약식논술</b></span><i>→</i></a>
+      <a class="sub" href="#made"><span><small>Made Book Cafe</small><b>메이드북까페 학습 관리</b></span><i>→</i></a>
     </div>
   </div>
 </section>
 
-<!-- TEACHERS -->
+<style>
+.tc-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:center}
+.tc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tc{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
+.tc .ph{height:300px;background:linear-gradient(180deg,#FFFFFF,#F1F3F8);display:flex;align-items:flex-end;justify-content:center}
+.tc .ph img{height:280px;mix-blend-mode:multiply}
+.tc .info{padding:24px 26px 26px;border-top:1px solid var(--line)}
+.tc .role{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold)}
+.tc b{display:block;font-weight:700;font-size:19px;color:var(--navy);margin-top:4px}
+.tc p{font-size:14px;color:var(--mute);margin-top:4px}
+</style>
 <section class="sec" id="teachers">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Able Teachers</span>
-      <h2>한 명 한 명, <em>끝까지</em> 함께합니다</h2>
+  <div class="wrap tc-wrap">
+    <div>
+      <span class="label">Able Teachers</span>
+      <h2 class="h2">한 명 한 명,<br><b>끝까지</b> 함께합니다</h2>
+      <p class="lead">학년과 과목마다 담당 선생님이 직접 수업하고, 직접 관리합니다. 맡은 아이의 변화를 가장 먼저 알아보는 사람이 에이블 선생님입니다.</p>
     </div>
     <div class="tc-grid">
-      <div class="tc r"><div class="ph"><img src="assets/t_head.jpg" alt="에이블 대표원장"></div><div class="info"><span class="role">에이블 대표원장</span><b>에이블 수학</b><p>기초부터 꼼꼼하게, 끝까지 책임지는 수업</p></div></div>
-      <div class="tc o"><div class="ph"><img src="assets/t_eng.jpg" alt="영어 대표 우쌤"></div><div class="info"><span class="role">영어 대표 우쌤</span><b>에이블 영어</b><p>어법에 강한 영어, 어휘 마스터링</p></div></div>
+      <div class="tc"><div class="ph"><img src="assets/t_head.jpg" alt="에이블 대표원장"></div><div class="info"><span class="role">Head Director</span><b>에이블 대표원장</b><p>에이블 수학 · 기초부터 꼼꼼하게</p></div></div>
+      <div class="tc"><div class="ph"><img src="assets/t_eng.jpg" alt="영어 대표 우쌤"></div><div class="info"><span class="role">English Lead</span><b>영어 대표 우쌤</b><p>에이블 영어 · 어휘 마스터링</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- JEONGSEONG -->
-<section class="sec js">
+<style>
+.promise{background:var(--ink);color:#fff}
+.promise .h2{color:#fff}
+.promise .lead{color:rgba(255,255,255,.6)}
+.pr-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:end}
+.gal{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:260px 260px;gap:16px;margin-top:70px}
+.gal figure{position:relative;overflow:hidden;border-radius:4px}
+.gal figure:first-child{grid-row:1/3}
+.gal figure.glass{background:var(--ink)}
+.gal figure.glass img{object-fit:contain;object-position:center;filter:none}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:left center;filter:saturate(.9);transition:.8s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 24px;background:linear-gradient(transparent,rgba(10,15,35,.85));font-size:14.5px;color:rgba(255,255,255,.8)}
+.gal figcaption b{display:block;font-weight:700;font-size:18px;color:#fff}
+.quote{margin-top:90px;padding-top:50px;border-top:1px solid rgba(214,191,148,.35);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.quote p{font-weight:300;font-size:34px;letter-spacing:-.035em;line-height:1.4}
+.quote p b{font-weight:700;color:var(--gold-l)}
+.quote em{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold-l)}
+</style>
+<section class="sec promise">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Our Promise</span>
-      <h2>에이블은 정성입니다</h2>
-      <p>학원 문을 여는 순간부터, 아이의 하루를 정성으로 채웁니다.</p>
+    <div class="pr-top">
+      <div><span class="label">Our Promise</span><h2 class="h2">에이블은 <b>정성</b>입니다</h2></div>
+      <p class="lead">학원 문을 여는 순간부터, 아이의 하루를 정성으로 채웁니다.</p>
     </div>
     <div class="gal">
-      <figure><img src="assets/p_promise.jpg" alt="교육 약속"><figcaption><b>에이블의 교육 약속</b>배움에 정성을, 성장에 진심을</figcaption></figure>
-      <figure><img src="assets/p_entrance.jpg" alt="학원 입구"><figcaption><b>에이블학원</b>전농동 사거리 2층</figcaption></figure>
-      <figure><img src="assets/p_seminar.jpg" alt="설명회 현장"><figcaption><b>학부모 설명회</b>함께 고민하고 함께 계획합니다</figcaption></figure>
+      <figure class="glass"><img src="assets/p_glass_set.jpg" alt="에이블학원 입구 유리창 — 교육 약속"></figure>
+      <figure><img src="assets/p_seminar.jpg" alt="학부모 설명회"><figcaption><b>학부모 설명회</b>함께 고민하고 함께 계획합니다</figcaption></figure>
+      <figure><img src="assets/p_made.jpg" alt="메이드북까페 학습 현장"><figcaption><b>메이드북까페</b>학습의 흐름과 습관까지</figcaption></figure>
     </div>
-    <div class="quote">공부는 학생이 <span>최선</span>을, 관리는 에이블이 <span>정성</span>을.<small>Open your ability</small></div>
+    <div class="quote"><p>공부는 학생이 <b>최선</b>을,<br>관리는 에이블이 <b>정성</b>을.</p><em>Open your ability</em></div>
   </div>
 </section>
 
-<!-- MADE -->
+<style>
+.made-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:80px;align-items:center}
+.made-ph{position:relative}
+.made-ph img{width:100%;height:440px;object-fit:cover;border-radius:4px}
+.made-ph::after{content:'';position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--gold-l);border-radius:4px;z-index:-1}
+.made-txt .label{color:var(--red)}.made-txt .label::before{background:var(--red)}
+.made-list{margin-top:36px;border-top:1px solid var(--navy)}
+.made-list li{list-style:none;display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);font-weight:500;color:var(--navy)}
+.made-list li span{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+</style>
 <section class="sec" id="made">
   <div class="wrap made-in">
-    <div class="made-ph"><img src="assets/p_made.jpg" alt="메이드북까페 현장"><div class="badge"><img src="assets/ablei_made.png" alt="메이드북까페 이블이"></div></div>
+    <div class="made-ph"><img src="assets/p_made.jpg" alt="메이드북까페"></div>
     <div class="made-txt">
-      <span class="eyebrow">Made Book Cafe</span>
-      <h2>공부하는 공간을 넘어,<br>습관이 <em>완성</em>되는 곳</h2>
-      <p>관리형북까페 메이드북까페는 학습의 흐름과 습관까지 선생님이 함께 관리합니다. 학원 수업과 자기주도 학습이 한 건물 안에서 이어집니다.</p>
-      <ul><li>출결 · 학습 시간 관리</li><li>학습 계획 점검</li><li>학원 수업 연계</li><li>학부모 리포트</li></ul>
+      <span class="label">Made Book Cafe</span>
+      <h2 class="h2">공부하는 공간을 넘어,<br>습관이 <b>완성</b>되는 곳</h2>
+      <p class="lead">관리형북까페 메이드북까페는 학습의 흐름과 습관까지 선생님이 함께 관리합니다. 학원 수업과 자기주도 학습이 한 건물 안에서 이어집니다.</p>
+      <ul class="made-list">
+        <li>출결 · 학습 시간 관리<span>Attendance</span></li>
+        <li>학습 계획 점검<span>Planning</span></li>
+        <li>학원 수업 연계<span>Connected</span></li>
+        <li>학부모 리포트<span>Report</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- NEWS -->
+<style>
+.news{background:var(--ivory)}
+.nw-top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.nw-list{margin-top:60px;border-top:1px solid var(--navy)}
+.nw{display:grid;grid-template-columns:160px minmax(0,1fr) 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:.25s}
+.nw:hover{padding-left:10px}
+.nw .cat{font-weight:500;font-size:14px;color:var(--gold)}
+.nw b{font-weight:500;font-size:20px;color:var(--navy);letter-spacing:-.02em}
+.nw i{font-style:normal;color:var(--navy);text-align:right}
+</style>
 <section class="sec news" id="news">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Able News</span>
-      <h2>에이블 소식</h2>
-      <p>공지와 수업 이야기는 에이블 블로그에서 매주 전해드려요.</p>
+    <div class="nw-top">
+      <div><span class="label">Able News</span><h2 class="h2">에이블 <b>소식</b></h2></div>
+      <a class="btn btn-navy" href="https://blog.naver.com/able_made" target="_blank">에이블 블로그 전체 보기</a>
     </div>
-    <div class="nw-grid">
-      <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">공지사항</span><b>2027 겨울방학 초·중등 특강 안내</b><span class="go">블로그에서 보기 →</span></a>
-      <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">에이블 수학</span><b>예비중1, 겨울방학에 꼭 해야 할 수학 준비</b><span class="go">블로그에서 보기 →</span></a>
-      <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">에이블 영어</span><b>어법에 강한 에이블 영어 수업 이야기</b><span class="go">블로그에서 보기 →</span></a>
+    <div class="nw-list">
+      <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">공지사항</span><b>2027 겨울방학 초·중등 특강 안내</b><i>→</i></a>
+      <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">에이블 수학</span><b>예비중1, 겨울방학에 꼭 해야 할 수학 준비</b><i>→</i></a>
+      <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">에이블 영어</span><b>에이블 영어, 중·고 수업 이야기</b><i>→</i></a>
     </div>
-    <div class="center"><a class="btn btn-navy" href="https://blog.naver.com/able_made" target="_blank">에이블 블로그 전체 보기</a></div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="sec contact" id="contact">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border-radius:6px;overflow:hidden;box-shadow:0 50px 90px -60px rgba(14,22,48,.6)}
+.ct-l{padding:70px 64px;background:var(--paper);border:1px solid var(--line);border-right:0;border-radius:6px 0 0 6px}
+.ct-list{margin-top:40px;border-top:1px solid var(--navy)}
+.ct-list div{display:grid;grid-template-columns:100px minmax(0,1fr);padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ct-list dt{font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.2em;color:var(--gold)}
+.ct-list dd{font-weight:500;font-size:18px;color:var(--navy)}
+.ct-list dd small{display:block;font-weight:300;font-size:14px;color:var(--mute)}
+.ct-l .cta{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.ct-r{background:var(--ink);color:#fff;padding:60px 50px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.ct-r::before{content:'';position:absolute;inset:18px;border:1px solid rgba(214,191,148,.3);border-radius:4px;pointer-events:none}
+.ct-logo{display:flex;align-items:center;gap:18px;position:relative}
+.ct-logo img{width:92px;height:92px}
+.ct-logo b{display:block;font-weight:700;font-size:22px;color:#fff;letter-spacing:-.02em}
+.ct-logo small{display:block;font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.3em;color:var(--gold-l)}
+.ct-r .big{font-weight:300;font-size:30px;line-height:1.45;letter-spacing:-.03em}
+.ct-r .big b{font-weight:700;color:var(--gold-l)}
+.ct-r .num{font-family:var(--serif);font-weight:500;font-size:40px;letter-spacing:.02em;color:#fff}
+.ct-r .num small{display:block;font-family:'GS',sans-serif;font-size:14px;color:rgba(255,255,255,.6);letter-spacing:0}
+</style>
+<section class="sec" id="contact">
   <div class="wrap">
-    <div class="ct-box">
+    <div class="ct">
       <div class="ct-l">
-        <span class="eyebrow">Contact &amp; Location</span>
-        <h2>상담 · 오시는 길</h2>
+        <span class="label">Contact &amp; Location</span>
+        <h2 class="h2">상담 · <b>오시는 길</b></h2>
         <dl class="ct-list">
           <div><dt>TEL</dt><dd><a href="tel:0233947121">02-3394-7121</a></dd></div>
           <div><dt>H.P</dt><dd><a href="tel:01098797121">010-9879-7121</a><small>문자 상담도 환영합니다</small></dd></div>
-          <div><dt>ADDR</dt><dd>서울시 동대문구 전농로 133 2층<small>(02556) 전농동 사거리 교촌치킨 건물 2층</small></dd></div>
+          <div><dt>ADDRESS</dt><dd>서울시 동대문구 전농로 133 2층<small>(02556) 전농동 사거리 교촌치킨 건물 2층</small></dd></div>
         </dl>
-        <div class="cta">
-          <a class="btn btn-red" href="tel:01098797121">전화 상담</a>
-          <a class="btn btn-navy" href="https://naver.me/xm0ozfe1" target="_blank">네이버 지도</a>
-        </div>
+        <div class="cta"><a class="btn btn-red" href="tel:01098797121">전화 상담</a><a class="btn btn-navy" href="https://naver.me/xm0ozfe1" target="_blank">네이버 지도</a></div>
       </div>
       <div class="ct-r">
-        <img src="assets/ablei_call.png" alt="상담 환영 이블이">
-        <b>레벨테스트 · 상담 환영!</b>
-        <p>우리 아이에게 맞는 반을 함께 찾아드려요.</p>
+        <div class="ct-logo"><img src="assets/logo_gold.png" alt="에이블학원 로고"><span><b>에이블학원</b><small>ABLE ACADEMY</small></span></div>
+        <p class="big">우리 아이에게 맞는 반,<br><b>레벨테스트</b>로<br>함께 찾아드립니다.</p>
+        <p class="num">010-9879-7121<small>평일 상담 예약 · 문자 환영</small></p>
       </div>
     </div>
   </div>
 </section>
 
+<style>
+footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;font-size:14px}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+.ft .brand b{color:#fff}
+.ft .brand img{width:52px;height:52px}
+.ft p{margin-top:16px;line-height:1.9}
+.abl{font-family:var(--serif);font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.7)}
+.abl i{font-style:normal;color:var(--red)}
+.motto{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:24px;gap:10px;flex-wrap:wrap}
+.motto b{color:#fff;font-weight:700}
+.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:999px;padding:8px 22px 8px 8px;font-weight:500;font-size:15px;box-shadow:0 16px 30px -12px rgba(14,22,48,.6);border:1px solid rgba(214,191,148,.5)}
+.fab img{width:40px;height:40px;border-radius:50%;background:#fff}
+
+@media(max-width:960px){
+  .wrap{padding:0 22px}
+  .sec{padding:90px 0}
+  .h2{font-size:32px}
+  .hero-in{grid-template-columns:1fr;padding:70px 22px 140px;gap:60px}
+  .hero h1{font-size:46px}
+  .hero .hsub{font-size:16px}
+  .season{font-size:15px;padding:10px 20px}
+  .visual{height:360px}
+  .visual .ph{inset:0 0 0 30px}
+  .visual .frame{inset:-14px -8px 14px 44px}
+  .seal{width:104px;height:104px;bottom:-30px;left:-4px}
+  .seal img{width:78px;height:78px}
+  .levels{margin-top:-70px}
+  .lv-grid{grid-template-columns:1fr}
+  .lvbox{min-height:auto;padding:26px 26px}
+  .lvbox:first-child{border-radius:6px 6px 0 0}.lvbox:last-child{border-radius:0 0 6px 6px}
+  .able-top,.pr-top,.tc-wrap,.made-in,.ct,.pg-grid,.sub-row{grid-template-columns:1fr;gap:28px}
+  .able-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab{padding:34px 18px 24px 0;margin-right:18px}
+  .ab:nth-child(2){border-right:0;margin-right:0}
+  .ab .L{font-size:62px}
+  .pg{padding:36px 26px 28px}
+  .sub{padding:24px 26px}
+  .gal{grid-template-columns:1fr;grid-template-rows:260px 200px 200px}
+  .gal figure:first-child{grid-row:auto}
+  .quote p{font-size:24px}
+  .made-ph img{height:280px}
+  .nw{grid-template-columns:minmax(0,1fr) 24px;gap:6px 14px;padding:22px 0}
+  .nw .cat{grid-column:1/-1}
+  .nw b{font-size:17px}
+  .ct-l{padding:44px 26px;border-right:1px solid var(--line);border-radius:6px 6px 0 0}
+  .ct-r{padding:44px 30px}
+  .ct-r .num{font-size:32px}
+  .hd-call span{display:none}
+  .hd-call{font-size:14px}
+  .hero .cta{flex-wrap:nowrap}
+  .hero .cta .btn{flex:1;padding:16px 10px;font-size:15px}
+  .fab{right:14px;bottom:14px;font-size:14px;padding:6px 16px 6px 6px}
+  .fab img{width:34px;height:34px}
+}
+</style>
 <footer>
   <div class="wrap">
     <div class="ft">
       <div>
-        <a class="brand"><img src="assets/logo.png" alt=""><span><b>에이블학원</b><small>ABLE ACADEMY</small></span></a>
+        <a class="brand"><img src="assets/logo_gold.png" alt=""><span><b>에이블학원</b><small>ABLE ACADEMY</small></span></a>
         <p>서울시 동대문구 전농로 133 2층 에이블학원 · TEL 02-3394-7121 · H.P 010-9879-7121<br>에이블학원 × 관리형북까페 메이드북까페</p>
       </div>
       <div class="abl"><i>A</i>IM · <i>B</i>UILD · <i>L</i>EARN · <i>E</i>XCEL</div>
@@ -459,13 +429,5 @@ footer{background:#0F1734;color:rgba(255,255,255,.6);padding:50px 0 34px;font-si
 </footer>
 
 <a class="fab" href="tel:01098797121"><img src="assets/ablei_call.png" alt="">상담 전화</a>
-
-<script>
-(function(){var s=document.getElementById('snow');if(!s)return;
-for(var i=0;i<26;i++){var e=document.createElement('span');e.textContent=i%3?'·':'❄';
-e.style.left=Math.random()*100+'%';e.style.top=(-Math.random()*600)+'px';
-e.style.fontSize=(i%3?18:10+Math.random()*8)+'px';e.style.animationDuration=(9+Math.random()*12)+'s';
-e.style.animationDelay=(-Math.random()*20)+'s';s.appendChild(e);}})();
-</script>
 </body>
 </html>
