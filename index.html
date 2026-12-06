@@ -63,11 +63,11 @@ nav a:hover::after{transform:scaleX(1)}
     <a href="#" class="brand"><img src="assets/logo.png" alt="에이블학원 로고"><span><b>에이블학원</b><small>ABLE ACADEMY</small></span></a>
     <nav><ul>
       <li><a href="#able">에이블 소개</a></li>
-      <li><a href="#programs">에이블 수학</a></li>
-      <li><a href="#programs">에이블 영어</a></li>
-      <li><a href="#programs">에이블 입시</a></li>
-      <li><a href="#made">메이드북까페</a></li>
-      <li><a href="#news">공지사항</a></li>
+      <li><a href="https://blog.naver.com/able_made" data-blog="수학" target="_blank" rel="noopener">에이블 수학</a></li>
+      <li><a href="https://blog.naver.com/able_made" data-blog="영어" target="_blank" rel="noopener">에이블 영어</a></li>
+      <li><a href="https://blog.naver.com/able_made" data-blog="입시" target="_blank" rel="noopener">에이블 입시</a></li>
+      <li><a href="https://blog.naver.com/able_made" data-blog="메이드" target="_blank" rel="noopener">메이드북까페</a></li>
+      <li><a href="https://blog.naver.com/able_made" data-blog="공지" target="_blank" rel="noopener">공지사항</a></li>
     </ul></nav>
     <a class="hd-call" href="tel:0233947121"><span>TEL</span>02-3394-7121</a>
   </div>
@@ -205,19 +205,19 @@ a.row:hover{padding-left:8px}
     <div class="pg-grid">
       <div class="pg math">
         <div class="pg-h"><h3>에이블 수학</h3><span>Mathematics</span></div>
-        <a class="row" href="#"><span class="dot e">초등</span><span><b>초등 수학</b><small>개념 이해와 연산 습관, 중등 연계 준비</small></span><i>→</i></a>
-        <a class="row" href="#"><span class="dot m">중등</span><span><b>중등 수학</b><small>학교별 내신 대비와 선행의 균형</small></span><i>→</i></a>
-        <a class="row" href="#"><span class="dot h">고등</span><span><b>고등 수학</b><small>내신 · 수능까지 이어지는 실력</small></span><i>→</i></a>
+        <a class="row" href="https://blog.naver.com/able_made" data-blog="초등수학" target="_blank" rel="noopener"><span class="dot e">초등</span><span><b>초등 수학</b><small>개념 이해와 연산 습관, 중등 연계 준비</small></span><i>→</i></a>
+        <a class="row" href="https://blog.naver.com/able_made" data-blog="중등수학" target="_blank" rel="noopener"><span class="dot m">중등</span><span><b>중등 수학</b><small>학교별 내신 대비와 선행의 균형</small></span><i>→</i></a>
+        <a class="row" href="https://blog.naver.com/able_made" data-blog="고등수학" target="_blank" rel="noopener"><span class="dot h">고등</span><span><b>고등 수학</b><small>내신 · 수능까지 이어지는 실력</small></span><i>→</i></a>
       </div>
       <div class="pg eng">
         <div class="pg-h"><h3>에이블 영어</h3><span>English</span></div>
-        <a class="row" href="#"><span class="dot m">중등</span><span><b>중등 영어</b><small>예비중1부터, 문법 · 어휘 기초 완성</small></span><i>→</i></a>
-        <a class="row" href="#"><span class="dot h">고등</span><span><b>고등 영어</b><small>예비고3까지, 내신과 수능 독해</small></span><i>→</i></a>
+        <a class="row" href="https://blog.naver.com/able_made" data-blog="중등영어" target="_blank" rel="noopener"><span class="dot m">중등</span><span><b>중등 영어</b><small>예비중1부터, 문법 · 어휘 기초 완성</small></span><i>→</i></a>
+        <a class="row" href="https://blog.naver.com/able_made" data-blog="고등영어" target="_blank" rel="noopener"><span class="dot h">고등</span><span><b>고등 영어</b><small>예비고3까지, 내신과 수능 독해</small></span><i>→</i></a>
         <div class="row"><span class="dot v">어휘</span><span><b>우쌤의 어휘 마스터링</b><small>중·고 공통, 단어부터 탄탄하게</small></span><i></i></div>
       </div>
     </div>
     <div class="sub-row">
-      <a class="sub" href="#"><span><small>Admission</small><b>에이블 입시 · 약식논술</b></span><i>→</i></a>
+      <a class="sub" href="https://blog.naver.com/able_made" data-blog="입시" target="_blank" rel="noopener"><span><small>Admission</small><b>에이블 입시 · 약식논술</b></span><i>→</i></a>
       <a class="sub" href="#made"><span><small>Made Book Cafe</small><b>메이드북까페 학습 관리</b></span><i>→</i></a>
     </div>
   </div>
@@ -605,6 +605,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
       if(l.length){all=l;render(tabs.querySelector('.on').dataset.k);}
     }).catch(()=>{});
   }
+}
+</script>
+<script>
+{
+  /* 블로그 카테고리 주소를 알게 되면 여기만 채우세요. 비어 있으면 블로그 첫 화면으로 갑니다. */
+  const BLOG='https://blog.naver.com/able_made';
+  const BLOG_LINKS={
+    '수학':'', '초등수학':'', '중등수학':'', '고등수학':'',
+    '영어':'', '중등영어':'', '고등영어':'',
+    '입시':'', '메이드':'', '공지':''
+  };
+  document.querySelectorAll('[data-blog]').forEach(a=>{const u=BLOG_LINKS[a.dataset.blog];a.href=u||BLOG;});
 }
 </script>
 </body>
