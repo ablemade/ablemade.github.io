@@ -312,10 +312,17 @@ a.row:hover{padding-left:8px}
 <style>
 .news{background:var(--ivory)}
 .nw-top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
-.nw-list{margin-top:60px;border-top:1px solid var(--navy)}
+.nw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:50px}
+.nw-tabs button{font:500 14.5px 'GS',sans-serif;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(24,38,79,.25);background:transparent;color:var(--navy);cursor:pointer;transition:.2s}
+.nw-tabs button:hover{border-color:var(--navy)}
+.nw-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.nw-empty{padding:40px 0;color:var(--mute);border-bottom:1px solid var(--line)}
+.nw-empty a{color:var(--navy);font-weight:500;text-decoration:underline}
+.nw-list{margin-top:24px;border-top:1px solid var(--navy)}
 .nw{display:grid;grid-template-columns:160px minmax(0,1fr) 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:.25s}
 .nw:hover{padding-left:10px}
 .nw .cat{font-weight:500;font-size:14px;color:var(--gold)}
+.nw .cat small{display:block;font-weight:300;font-size:12.5px;color:var(--mute);margin-top:2px}
 .nw b{font-weight:500;font-size:20px;color:var(--navy);letter-spacing:-.02em}
 .nw i{font-style:normal;color:var(--navy);text-align:right}
 </style>
@@ -325,10 +332,18 @@ a.row:hover{padding-left:8px}
       <div><span class="label">Able News</span><h2 class="h2">에이블 <b>소식</b></h2></div>
       <a class="btn btn-navy" href="https://blog.naver.com/able_made" target="_blank">에이블 블로그 전체 보기</a>
     </div>
-    <div class="nw-list">
+    <div class="nw-tabs" id="newsTabs" role="tablist">
+      <button type="button" class="on" data-k="all">전체</button>
+      <button type="button" data-k="공지">공지사항</button>
+      <button type="button" data-k="수학">에이블 수학</button>
+      <button type="button" data-k="영어">에이블 영어</button>
+      <button type="button" data-k="메이드">메이드북까페</button>
+    </div>
+    <div class="nw-list" id="newsList">
       <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">공지사항</span><b>2027 겨울방학 초·중등 특강 안내</b><i>→</i></a>
       <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">에이블 수학</span><b>예비중1, 겨울방학에 꼭 해야 할 수학 준비</b><i>→</i></a>
       <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">에이블 영어</span><b>에이블 영어, 중·고 수업 이야기</b><i>→</i></a>
+      <a class="nw" href="https://blog.naver.com/able_made" target="_blank"><span class="cat">메이드북까페</span><b>메이드북까페, 습관이 완성되는 하루</b><i>→</i></a>
     </div>
   </div>
 </section>
@@ -536,20 +551,19 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
       <img src="assets/logo_gold.png" alt="에이블 로고">
       <em>Level Test &amp; Consulting</em>
       <h3 id="bkTitle">레벨테스트 · 상담 예약</h3>
-      <p>편하신 방법을 골라 주세요. 확인 후 바로 연락드립니다.</p>
+      <p>신청서를 남겨 주시면 확인 후 바로 연락드립니다.</p>
       <button class="bk-x" type="button" data-close aria-label="닫기">×</button>
     </div>
     <div class="bk-list">
-      <a class="opt main" id="formOpt" href="#" target="_blank" rel="noopener"><span class="n">신청</span><span><b>온라인 신청서 작성</b><small id="formSub">2분이면 끝 · 학년·학습 현황을 남겨 주세요</small></span><i>→</i></a>
+      <a class="opt main" id="formOpt" href="#" target="_blank" rel="noopener"><span class="n">신청</span><span><b>온라인 신청서 작성</b><small id="formSub">2분이면 끝 · 네이버 폼으로 연결됩니다</small></span><i>→</i></a>
       <a class="opt" href="tel:01098797121"><span class="n">전화</span><span><b>전화 상담 <span class="nw2">010-9879-7121</span></b><small>학원 대표번호 <span class="nw2">02-3394-7121</span></small></span><i>→</i></a>
-      <a class="opt" href="sms:01098797121?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%A0%88%EB%B2%A8%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EB%AC%B8%EC%9D%98%ED%95%A9%EB%8B%88%EB%8B%A4.%20%ED%95%99%EC%83%9D%20%ED%95%99%EB%85%84%3A%20"><span class="n">문자</span><span><b>문자로 문의하기</b><small>문의 문구가 미리 적힌 채로 열려요</small></span><i>→</i></a>
     </div>
     <p class="bk-foot">서울시 동대문구 전농로 133 2층 에이블학원</p>
   </div>
 </div>
 <script>
 {
-  const FORM_URL='';  /* 네이버 폼 링크를 받으면 여기에 넣기 */
+  const FORM_URL='https://naver.me/5o0MVxOR';  /* 네이버 폼 링크를 받으면 여기에 넣기 */
   const bk=document.getElementById('booking'),fo=document.getElementById('formOpt');
   if(FORM_URL){fo.href=FORM_URL;}else{fo.classList.add('off');document.getElementById('formSub').textContent='신청서 준비 중 · 전화나 문자로 먼저 문의해 주세요';}
   const open=e=>{e.preventDefault();bk.classList.add('on');document.body.style.overflow='hidden';bk.querySelector('.bk-x').focus();};
@@ -565,6 +579,32 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
   const t=()=>{const lim=h?h.offsetTop+h.offsetHeight*0.6:300;d.classList.toggle('on',scrollY>lim);};
   addEventListener('scroll',t,{passive:true});t();
   d.querySelector('.dk-top').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});});
+}
+</script>
+<script>
+{
+  const box=document.getElementById('newsList'),tabs=document.getElementById('newsTabs');
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const staticHTML=box?box.innerHTML:'';
+  let all=null;
+  const label=c=>/메이드/.test(c)?'메이드북까페':c;
+  const render=k=>{
+    if(!all){ // 자동 목록이 아직 없으면 고정 목록에서 거르기
+      box.innerHTML=staticHTML;
+      if(k!=='all')box.querySelectorAll('.nw').forEach(a=>{if(!a.querySelector('.cat').textContent.includes(k))a.remove();});
+      return;
+    }
+    const list=all.filter(x=>k==='all'||x.category.includes(k)).slice(0,4);
+    box.innerHTML=list.length?list.map(x=>'<a class="nw" href="'+esc(x.link)+'" target="_blank" rel="noopener"><span class="cat">'+esc(label(x.category))+(x.date?'<small>'+esc(x.date)+'</small>':'')+'</span><b>'+esc(x.title)+'</b><i>→</i></a>').join('')
+      :'<p class="nw-empty">아직 이 카테고리에 올라온 글이 없어요. <a href="https://blog.naver.com/able_made" target="_blank" rel="noopener">블로그에서 전체 글 보기</a></p>';
+  };
+  if(box&&tabs){
+    tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.k);});
+    fetch('assets/news.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+      const l=(d&&d.items||[]).filter(x=>x.title&&/^https:\/\/(m\.)?blog\.naver\.com\//.test(x.link));
+      if(l.length){all=l;render(tabs.querySelector('.on').dataset.k);}
+    }).catch(()=>{});
+  }
 }
 </script>
 </body>
