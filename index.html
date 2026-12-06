@@ -112,7 +112,7 @@ nav a:hover::after{transform:scaleX(1)}
       <h1>배움에 <b>정성</b>을,<br>성장에 <b>진심</b>을.</h1>
       <p class="hsub">수학과 영어 기초 개념부터 공부 습관까지 <br><b>가능을 완성하는 곳</b>, 바로 <b>에이블학원</b>입니다.</p>
       <div class="cta">
-        <a class="btn btn-red" href="tel:01098797121">레벨테스트 · 상담 예약</a>
+        <a class="btn btn-red" href="#booking" data-book>레벨테스트 · 상담 예약</a>
         <a class="btn btn-gold" href="#contact">오시는 길</a>
       </div>
     </div>
@@ -364,7 +364,7 @@ a.row:hover{padding-left:8px}
           <div><dt>H.P</dt><dd><a href="tel:01098797121">010-9879-7121</a><small>문자 상담도 환영합니다</small></dd></div>
           <div><dt>ADDRESS</dt><dd>서울시 동대문구 전농로 133 2층<small>(02556) 전농동 사거리 교촌치킨 건물 2층</small></dd></div>
         </dl>
-        <div class="cta"><a class="btn btn-red" href="tel:01098797121">전화 상담</a><a class="btn btn-navy" href="https://naver.me/xm0ozfe1" target="_blank">네이버 지도</a></div>
+        <div class="cta"><a class="btn btn-red" href="#booking" data-book>레벨테스트 · 상담 예약</a><a class="btn btn-navy" href="https://naver.me/xm0ozfe1" target="_blank">네이버 지도</a></div>
       </div>
       <div class="ct-r">
         <div class="ct-logo"><img src="assets/logo_gold.png" alt="에이블학원 로고"><span><b>에이블학원</b><small>ABLE ACADEMY</small></span></div>
@@ -385,8 +385,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
 .abl i{font-style:normal;color:var(--red)}
 .motto{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:24px;gap:10px;flex-wrap:wrap}
 .motto b{color:#fff;font-weight:700}
-.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:999px;padding:8px 22px 8px 8px;font-weight:500;font-size:15px;box-shadow:0 16px 30px -12px rgba(14,22,48,.6);border:1px solid rgba(214,191,148,.5)}
-.fab img{width:40px;height:40px;border-radius:50%;background:#fff}
+.dock{position:fixed;right:22px;top:50%;z-index:60;display:flex;flex-direction:column;gap:8px;transform:translate(130%,-50%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.dock.on{transform:translate(0,-50%);opacity:1}
+.dk{width:78px;padding:14px 6px 12px;border-radius:14px;background:var(--ink);border:2px solid var(--gold-l);color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:13.5px;line-height:1.3;text-align:center;box-shadow:0 14px 30px -14px rgba(14,22,48,.7);transition:.25s}
+.dk:hover{transform:translateX(-4px)}
+.dk-i{font-size:20px;line-height:1;color:var(--gold-l)}
+.dk-red{background:var(--red);border-color:var(--red)}
+.dk-red .dk-i{color:#fff}
+.dk-top{padding:10px 6px;background:#fff;color:var(--navy);border-color:var(--line);font-family:var(--serif);font-weight:600;letter-spacing:.1em}
+.dk-top .dk-i{color:var(--navy);font-size:16px}
 
 @media(max-width:960px){
   .wrap{padding:0 22px}
@@ -426,8 +433,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
   .hd-call{font-size:14px}
   .hero .cta{flex-wrap:nowrap}
   .hero .cta .btn{flex:1;padding:16px 10px;font-size:15px}
-  .fab{right:14px;bottom:14px;font-size:14px;padding:6px 16px 6px 6px}
-  .fab img{width:34px;height:34px}
+  .dock{top:auto;bottom:0;left:0;right:0;flex-direction:row;gap:0;transform:translateY(110%);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+  .dock.on{transform:none}
+  .dk{flex:1;width:auto;flex-direction:row;justify-content:center;gap:8px;padding:13px 8px;border-radius:10px;font-size:15px;margin:0 4px}
+  .dk br{display:none}
+  .dk:hover{transform:none}
+  .dk-top{flex:0 0 52px}
+  .dk-top span:last-child{display:none}
+  footer{padding-bottom:90px}
 }
 </style>
 <footer>
@@ -443,7 +456,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
   </div>
 </footer>
 
-<a class="fab" href="tel:01098797121"><img src="assets/ablei_call.png" alt="">상담 전화</a>
+<nav class="dock" id="dock" aria-label="빠른 메뉴">
+  <a class="dk dk-red" href="#booking" data-book><span class="dk-i">✎</span><span>상담 <br>신청</span></a>
+  <a class="dk" href="#contact"><span class="dk-i">⌖</span><span>오시는 <br>길</span></a>
+  <a class="dk dk-top" href="#" aria-label="맨 위로"><span class="dk-i">↑</span><span>TOP</span></a>
+</nav>
 <script>
 {
   const box=document.getElementById('snow');
@@ -482,6 +499,72 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
     b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;}v.play().catch(()=>{});set();});
     v.play().catch(()=>{});set();
   }
+}
+</script>
+
+<style>
+.bk{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.bk.on{display:flex}
+.bk-bg{position:absolute;inset:0;background:rgba(8,12,28,.72);backdrop-filter:blur(4px)}
+.bk-box{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border-radius:16px;border:2px solid var(--gold-l);box-shadow:0 40px 90px -30px rgba(0,0,0,.7);animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.bk-top{background:var(--ink);color:#fff;padding:34px 36px 30px;position:relative;border-radius:14px 14px 0 0}
+.bk-top img{width:54px;height:54px}
+.bk-top em{display:block;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--gold-l);margin-top:14px}
+.bk-top h3{font-weight:700;font-size:28px;letter-spacing:-.03em;margin-top:2px}
+.bk-top p{font-size:14.5px;color:rgba(255,255,255,.65);margin-top:6px}
+.bk-x{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(214,191,148,.6);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.bk-list{padding:26px 28px 30px;display:grid;gap:12px}
+.opt{display:grid;grid-template-columns:52px minmax(0,1fr) 22px;gap:16px;align-items:center;padding:18px 20px;border:2px solid var(--line);border-radius:12px;transition:.2s;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--gold);background:#FFFBF3}
+.opt.main{border-color:var(--navy)}
+.opt .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--navy);background:linear-gradient(135deg,#F7F0E1,#D9C29A)}
+.opt.main .n{background:var(--navy);color:#fff}
+.opt b{display:block;font-weight:700;font-size:17px;color:var(--navy)}
+.opt small{font-size:13.5px;color:var(--mute)}
+.opt i{font-style:normal;color:var(--gold);font-size:18px}
+.opt.off{opacity:.55;pointer-events:none}
+.opt b,.opt small{line-height:1.45}
+.nw2{white-space:nowrap}
+@media(max-width:600px){.bk{padding:12px}.bk-top{padding:26px 24px 22px}.bk-top h3{font-size:23px}.bk-top img{width:44px;height:44px}.bk-list{padding:18px 16px 20px;gap:10px}.opt{grid-template-columns:42px minmax(0,1fr) 16px;gap:12px;padding:14px 14px}.opt .n{width:42px;height:42px;font-size:13px}.opt b{font-size:15.5px}.opt small{font-size:12.5px}.bk-x{width:36px;height:36px;right:14px;top:14px}}
+.bk-foot{padding:0 28px 26px;font-size:12.5px;color:var(--mute);text-align:center}
+</style>
+<div class="bk" id="booking" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+  <div class="bk-bg" data-close></div>
+  <div class="bk-box">
+    <div class="bk-top">
+      <img src="assets/logo_gold.png" alt="에이블 로고">
+      <em>Level Test &amp; Consulting</em>
+      <h3 id="bkTitle">레벨테스트 · 상담 예약</h3>
+      <p>편하신 방법을 골라 주세요. 확인 후 바로 연락드립니다.</p>
+      <button class="bk-x" type="button" data-close aria-label="닫기">×</button>
+    </div>
+    <div class="bk-list">
+      <a class="opt main" id="formOpt" href="#" target="_blank" rel="noopener"><span class="n">신청</span><span><b>온라인 신청서 작성</b><small id="formSub">2분이면 끝 · 학년·학습 현황을 남겨 주세요</small></span><i>→</i></a>
+      <a class="opt" href="tel:01098797121"><span class="n">전화</span><span><b>전화 상담 <span class="nw2">010-9879-7121</span></b><small>학원 대표번호 <span class="nw2">02-3394-7121</span></small></span><i>→</i></a>
+      <a class="opt" href="sms:01098797121?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%A0%88%EB%B2%A8%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EB%AC%B8%EC%9D%98%ED%95%A9%EB%8B%88%EB%8B%A4.%20%ED%95%99%EC%83%9D%20%ED%95%99%EB%85%84%3A%20"><span class="n">문자</span><span><b>문자로 문의하기</b><small>문의 문구가 미리 적힌 채로 열려요</small></span><i>→</i></a>
+    </div>
+    <p class="bk-foot">서울시 동대문구 전농로 133 2층 에이블학원</p>
+  </div>
+</div>
+<script>
+{
+  const FORM_URL='';  /* 네이버 폼 링크를 받으면 여기에 넣기 */
+  const bk=document.getElementById('booking'),fo=document.getElementById('formOpt');
+  if(FORM_URL){fo.href=FORM_URL;}else{fo.classList.add('off');document.getElementById('formSub').textContent='신청서 준비 중 · 전화나 문자로 먼저 문의해 주세요';}
+  const open=e=>{e.preventDefault();bk.classList.add('on');document.body.style.overflow='hidden';bk.querySelector('.bk-x').focus();};
+  const close=()=>{bk.classList.remove('on');document.body.style.overflow='';};
+  document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',open));
+  bk.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&bk.classList.contains('on'))close();});
+}
+</script>
+<script>
+{
+  const d=document.getElementById('dock'),h=document.querySelector('.hero');
+  const t=()=>{const lim=h?h.offsetTop+h.offsetHeight*0.6:300;d.classList.toggle('on',scrollY>lim);};
+  addEventListener('scroll',t,{passive:true});t();
+  d.querySelector('.dk-top').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});});
 }
 </script>
 </body>
