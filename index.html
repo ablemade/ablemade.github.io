@@ -530,6 +530,148 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:60px 0 36px;fon
 </script>
 
 <style>
+.pp{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:24px}
+.pp.on{display:flex}
+.pp-bg{position:absolute;inset:0;background:rgba(30,40,70,.38);backdrop-filter:blur(4px)}
+.pp-wrap{position:relative;width:min(1240px,100%)}
+.pp-head{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;color:var(--navy);background:rgba(255,255,255,.92);border-radius:999px;padding:10px 12px 10px 24px;box-shadow:0 10px 30px -14px rgba(0,0,0,.4);margin-bottom:14px;gap:12px}
+.pp-head em{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold)}
+.pp-head b{font-weight:700;font-size:20px;margin-left:10px}
+.pp-all{white-space:nowrap;flex:none;font:500 14px 'GS',sans-serif;color:var(--navy);background:#fff;border:1.5px solid var(--gold-l);border-radius:999px;padding:9px 18px;cursor:pointer}
+.pp-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pc{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 26px 50px -28px rgba(20,30,60,.55);animation:pop .4s ease both}
+.pc:nth-child(2){animation-delay:.06s}.pc:nth-child(3){animation-delay:.12s}.pc:nth-child(4){animation-delay:.18s}
+.pc-top{padding:24px 24px 22px;position:relative;overflow:hidden}
+.pc.m .pc-top{background:linear-gradient(135deg,#F2F6FF,#D9E5FF);color:var(--navy)}
+.pc.e .pc-top{background:linear-gradient(135deg,#FFF3F4,#FFDCE1);color:#A50E26}
+.pc-top::after{content:'';position:absolute;right:-36px;top:-36px;width:130px;height:130px;border-radius:50%;border:1px solid rgba(176,145,95,.35)}
+.pc-lv{display:inline-block;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,#C9AA77,#A2814F);padding:5px 12px;border-radius:999px}
+.pc-top h4{font-weight:700;font-size:26px;letter-spacing:-.03em;margin-top:14px;line-height:1.25}
+.pc-top h4 span{display:block;font-weight:300;font-size:16px;color:var(--mute);letter-spacing:0;margin-top:4px}
+.pc-body{padding:20px 24px 8px;flex:1;display:flex;flex-direction:column;gap:12px}
+.pc-date{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--ivory);font-weight:700;font-size:15px;color:var(--navy)}
+.pc-date small{font-weight:500;font-size:12px;color:var(--gold);letter-spacing:.04em}
+.pc ul{list-style:none;display:grid;gap:9px}
+.pc-ask{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 12px;border:1.5px dashed rgba(176,145,95,.55);border-radius:10px;font-weight:500;font-size:15px;color:var(--navy)}
+.pc-tel{display:grid;gap:4px;margin-top:4px}
+.pc-ask a{display:grid;grid-template-columns:40px auto;align-items:baseline;justify-content:center;gap:6px;font-weight:700;font-size:17px;color:var(--navy);letter-spacing:.01em;white-space:nowrap}
+.pc-ask a small{font-family:var(--serif);font-weight:600;font-size:12.5px;letter-spacing:.12em;color:var(--gold);text-align:right}
+.pc.e .pc-ask a{color:var(--red)}
+.pc li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.pc li::before{content:'';position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pc li b{font-weight:700;color:var(--navy)}
+.pc.e li b{color:var(--red)}
+.pc-cta{margin:14px 24px 0;display:block;text-align:center;font-weight:700;font-size:15.5px;padding:14px;border-radius:10px;color:#fff;background:var(--navy);border:2px solid var(--navy)}
+.pc.e .pc-cta{background:var(--red);border-color:var(--red)}
+.pc-cta:hover{filter:brightness(1.12)}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 14px;margin-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.pc-foot label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.pc-foot input{width:16px;height:16px;accent-color:var(--navy)}
+.pc-foot button{font:500 13px 'GS',sans-serif;background:none;border:0;color:var(--navy);cursor:pointer;padding:4px 2px}
+.pp-dots{display:none}
+@media(max-width:1100px){
+  .pp{padding:14px 0;align-items:center}
+  .pp-head{margin:0 18px 14px;padding:8px 8px 8px 18px}
+  .pp-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 18px 8px;scrollbar-width:none}
+  .pp-row::-webkit-scrollbar{display:none}
+  .pc{flex:0 0 340px;scroll-snap-align:center}
+  .pp-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+  .pp-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+  .pp-dots i.on{background:var(--gold-l);width:22px;border-radius:4px}
+}
+@media(max-width:640px){
+  .pp-head em{display:none}
+  .pp-head b{font-size:15.5px;margin-left:0;white-space:nowrap}
+  .pp-all{padding:8px 14px;font-size:13px}
+  .pp{padding:14px 0;align-items:center}
+  .pp-head{margin:0 18px 14px;padding:8px 8px 8px 18px}
+  .pp-head b{font-size:17px}.pp-head em{font-size:17px}
+  .pp-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 18px 8px;scrollbar-width:none}
+  .pp-row::-webkit-scrollbar{display:none}
+  .pc{flex:0 0 84%;scroll-snap-align:center}
+  .pc-top h4{font-size:23px}
+  .pp-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+  .pp-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+  .pp-dots i.on{background:var(--gold-l);width:22px;border-radius:4px}
+}
+</style>
+<div class="pp" id="popups" role="dialog" aria-modal="true" aria-label="2027 겨울 모집 안내">
+  <div class="pp-bg" data-ppclose></div>
+  <div class="pp-wrap">
+    <div class="pp-head"><span><em>Winter 2027</em><b>예비중1 · 예비고1 모집 안내</b></span><button class="pp-all" type="button" data-ppclose>모두 닫기 ✕</button></div>
+    <div class="pp-row" id="ppRow">
+
+      <article class="pc m" data-id="m1-math">
+        <div class="pc-top"><span class="pc-lv">예비중1</span><h4>수학 모집<span>중학 수학, 첫 단추부터 탄탄하게</span></h4></div>
+        <div class="pc-body">
+          <div class="pc-date"><small>3차 개강</small>2027. 1. 11 (월)</div>
+          <p class="pc-ask">세부 사항은 학원에 문의하세요<span class="pc-tel"><a href="tel:0233947121"><small>TEL</small>02-3394-7121</a><a href="tel:01098797121"><small>H.P</small>010-9879-7121</a></span></p>
+        </div>
+        <a class="pc-cta" href="https://naver.me/5o0MVxOR" target="_blank" rel="noopener">상담 예약하기 →</a>
+        <div class="pc-foot"><label><input type="checkbox">오늘 하루 보지 않기</label><button type="button" data-cclose>닫기 ✕</button></div>
+      </article>
+
+      <article class="pc e" data-id="m1-eng">
+        <div class="pc-top"><span class="pc-lv">예비중1</span><h4>영어 모집<span>중학 영어, 기초부터 단단하게</span></h4></div>
+        <div class="pc-body">
+          <div class="pc-date"><small>3차 개강</small>2027. 1. 11 (월)</div>
+          <p class="pc-ask">세부 사항은 학원에 문의하세요<span class="pc-tel"><a href="tel:0233947121"><small>TEL</small>02-3394-7121</a><a href="tel:01098797121"><small>H.P</small>010-9879-7121</a></span></p>
+        </div>
+        <a class="pc-cta" href="https://naver.me/5o0MVxOR" target="_blank" rel="noopener">상담 예약하기 →</a>
+        <div class="pc-foot"><label><input type="checkbox">오늘 하루 보지 않기</label><button type="button" data-cclose>닫기 ✕</button></div>
+      </article>
+
+      <article class="pc m" data-id="h1-math">
+        <div class="pc-top"><span class="pc-lv">예비고1</span><h4>수학 모집<span>고등 수학, 겨울에 미리 잡는다</span></h4></div>
+        <div class="pc-body">
+          <div class="pc-date"><small>3차 개강</small>2027. 1. 11 (월)</div>
+          <p class="pc-ask">세부 사항은 학원에 문의하세요<span class="pc-tel"><a href="tel:0233947121"><small>TEL</small>02-3394-7121</a><a href="tel:01098797121"><small>H.P</small>010-9879-7121</a></span></p>
+        </div>
+        <a class="pc-cta" href="https://naver.me/5o0MVxOR" target="_blank" rel="noopener">상담 예약하기 →</a>
+        <div class="pc-foot"><label><input type="checkbox">오늘 하루 보지 않기</label><button type="button" data-cclose>닫기 ✕</button></div>
+      </article>
+
+      <article class="pc e" data-id="h1-eng">
+        <div class="pc-top"><span class="pc-lv">예비고1</span><h4>영어 모집<span>고등 영어, 내신과 수능을 함께</span></h4></div>
+        <div class="pc-body">
+          <div class="pc-date"><small>3차 개강</small>2027. 1. 11 (월)</div>
+          <p class="pc-ask">세부 사항은 학원에 문의하세요<span class="pc-tel"><a href="tel:0233947121"><small>TEL</small>02-3394-7121</a><a href="tel:01098797121"><small>H.P</small>010-9879-7121</a></span></p>
+        </div>
+        <a class="pc-cta" href="https://naver.me/5o0MVxOR" target="_blank" rel="noopener">상담 예약하기 →</a>
+        <div class="pc-foot"><label><input type="checkbox">오늘 하루 보지 않기</label><button type="button" data-cclose>닫기 ✕</button></div>
+      </article>
+
+    </div>
+    <div class="pp-dots" id="ppDots"></div>
+  </div>
+</div>
+<script>
+{
+  const PP_END='2027-02-28';   /* 이 날짜가 지나면 팝업이 더 이상 뜨지 않아요 */
+  const pp=document.getElementById('popups'),row=document.getElementById('ppRow'),dots=document.getElementById('ppDots');
+  const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const put=k=>{try{localStorage.setItem(k,today)}catch(e){}};
+  const closeAll=()=>{pp.classList.remove('on');document.body.style.overflow='';};
+  const sync=()=>{
+    const left=[...row.querySelectorAll('.pc')].filter(c=>c.style.display!=='none');
+    if(!left.length){closeAll();return;}
+    dots.innerHTML=left.map((_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('');
+  };
+  if(pp&&today<=PP_END){
+    row.querySelectorAll('.pc').forEach(c=>{if(get('pp_'+c.dataset.id)===today)c.style.display='none';});
+    row.querySelectorAll('.pc').forEach(c=>{
+      c.querySelector('[data-cclose]').addEventListener('click',()=>{if(c.querySelector('input').checked)put('pp_'+c.dataset.id);c.style.display='none';sync();});
+    });
+    pp.querySelectorAll('[data-ppclose]').forEach(b=>b.addEventListener('click',()=>{row.querySelectorAll('.pc').forEach(c=>{if(c.querySelector('input').checked)put('pp_'+c.dataset.id);});closeAll();}));
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&pp.classList.contains('on'))closeAll();});
+    row.addEventListener('scroll',()=>{const left=[...row.querySelectorAll('.pc')].filter(c=>c.style.display!=='none');const w=left[0]?left[0].offsetWidth+12:1;const i=Math.round(row.scrollLeft/w);dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===i));},{passive:true});
+    if(row.querySelector('.pc:not([style*="none"])')){setTimeout(()=>{pp.classList.add('on');document.body.style.overflow='hidden';sync();},700);}
+  }
+}
+</script>
+
+<style>
 .bk{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
 .bk.on{display:flex}
 .bk-bg{position:absolute;inset:0;background:rgba(8,12,28,.72);backdrop-filter:blur(4px)}
