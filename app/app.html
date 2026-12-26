@@ -255,6 +255,19 @@ body{background:light-dark(#e9ecf5,#070a17)}
 .login .otp{letter-spacing:8px;font-size:22px;text-align:center}
 .login .err{color:#b3141d;font-size:13px;min-height:1.3em;margin:8px 0 0}
 .login .ok2{color:#0d7a46}
+.cs{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.cs .cr{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:14px;cursor:pointer;border-top:1px solid var(--line)}
+.cs .cr:first-child{border-top:0}
+.cs .cr.all{font-weight:700;background:light-dark(#f6f1e3,#221d12)}
+.cs .cr span{flex:1;min-width:0}
+.cs .cr input{width:20px;height:20px;accent-color:var(--navy);flex:none;margin:0}
+.cs .cr em{font-style:normal;font-size:12px;font-weight:700;color:#b3141d;flex:none;width:28px;white-space:nowrap}
+.cs .cr em.opt{color:var(--mut)}
+.cs .cr .tg{margin-left:auto;flex:none;border:0;background:none;color:var(--mut);font-size:12px;text-decoration:underline;padding:4px;cursor:pointer}
+.cs .tx{font-size:12px;line-height:1.6;color:var(--mut);padding:0 14px 12px 44px}
+.cs .tx b{color:var(--ink);font-weight:600}
+.cs .tx a{color:var(--navy)}
+.cs .u14{font-size:12px;color:#7a5a12;background:#fbf4e2;padding:9px 14px;border-top:1px dashed #c9a24a}
 .kids{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
 .kids button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;white-space:nowrap}
 .kids button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -376,14 +389,38 @@ const pushCard = () => {
 const normPh = v => v.replace(/\D/g, '');
 const e164 = v => '+82' + normPh(v).replace(/^0/, '');
 const showPh = v => normPh(v).replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+const CONSENT_VER = '2026-12-26';
+function consentBox(){
+  const T = {
+    p: `<b>수집 항목</b> 학생 이름·학년·학교·휴대폰 번호, 보호자 휴대폰 번호, 출결 기록, 수업·진도·평가·학습 보고서 내용, 앱 알림 수신 정보<br>
+        <b>이용 목적</b> 출결 확인과 등·하원 알림, 학습 보고서 제공, 수강 관련 안내(결제·휴강·일정 등)<br>
+        <b>보유 기간</b> 퇴원 후 1년까지 보관 후 파기 (요청하시면 바로 파기)<br>
+        동의하지 않을 수 있으나, 동의하지 않으면 앱을 이용할 수 없습니다. 처리 위탁·국외 보관 등 자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>을 확인해 주세요.`,
+    m: `<b>내용</b> 특강·설명회·새 프로그램 등 학원 홍보 문자<br><b>항목</b> 휴대폰 번호 · <b>기간</b> 동의를 철회할 때까지<br>
+        동의하지 않아도 앱은 그대로 쓸 수 있고, 출결·결제 등 꼭 필요한 안내 문자는 계속 받습니다.`
+  };
+  const row = (id, tag, op, label, k) => `<label class="cr"><input type="checkbox" id="${id}" ${S[id] ? 'checked' : ''}><em class="${op ? 'opt' : ''}">${tag}</em><span>${label}</span><button type="button" class="tg" data-tx="${k}">${S.tx === k ? '접기' : '보기'}</button></label>${S.tx === k ? `<div class="tx">${T[k]}</div>` : ''}`;
+  return `<div class="cs">
+    <label class="cr all"><input type="checkbox" id="cAll" ${S.cP && S.cM ? 'checked' : ''}><span>전체 동의</span></label>
+    ${row('cP', '필수', false, '개인정보 수집·이용 동의', 'p')}
+    ${row('cM', '선택', true, '학원 소식·광고 문자 수신 동의', 'm')}
+    <div class="u14">만 14세 미만 학생은 <b>보호자 휴대폰 번호</b>로 가입해 주세요. 보호자의 동의가 필요합니다.</div>
+  </div>`;
+}
 function renderLogin(){
-  const L = $('login'); L.hidden = S.view !== 'login'; if (L.hidden) return;
-  const body = S.step === 'phone' ? `
+  const L = $('login'); L.hidden = !['login', 'consent'].includes(S.view); if (L.hidden) return;
+  const body = S.view === 'consent' ? `
+    <h3 style="margin:0 0 4px">개인정보 동의</h3>
+    <div class="mut" style="margin-bottom:2px">앱을 계속 이용하시려면 아래 내용에 동의해 주세요.</div>
+    ${consentBox()}
+    <button class="btn" style="width:100%;margin-top:12px" type="submit" ${S.busy || !S.cP ? 'disabled' : ''}>${S.busy ? '저장 중…' : '동의하고 시작하기'}</button>
+    <p class="err">${esc(S.msg)}</p>` : S.step === 'phone' ? `
     <h3 style="margin:0 0 4px">휴대폰 번호로 시작하기</h3>
     <div class="mut" style="margin-bottom:6px">학원에 등록된 학부모님·학생 번호로 인증하면 자녀와 자동으로 연결됩니다.</div>
     <label class="f" for="ph">휴대폰 번호</label>
     <input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" value="${esc(S.phone)}">
-    <button class="btn" style="width:100%;margin-top:12px" type="submit" ${S.busy ? 'disabled' : ''}>${S.busy ? '보내는 중…' : '인증번호 받기'}</button>
+    ${consentBox()}
+    <button class="btn" style="width:100%;margin-top:12px" type="submit" ${S.busy || !S.cP ? 'disabled' : ''}>${S.busy ? '보내는 중…' : S.cP ? '인증번호 받기' : '필수 항목에 동의해 주세요'}</button>
     <p class="err">${esc(S.msg)}</p>` : `
     <h3 style="margin:0 0 4px">인증번호 입력</h3>
     <div class="mut" style="margin-bottom:6px">${esc(showPh(S.phone))}로 보낸 6자리 숫자를 입력해 주세요. 문자는 학원 대표번호로 갑니다.</div>
@@ -397,7 +434,8 @@ function renderLogin(){
     <form id="lf" novalidate>${body}
       <p class="mut" style="margin:10px 0 0">아이폰은 Safari에서 <b class="b">공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b class="b">⋮ → 홈 화면에 추가</b>로 앱처럼 쓸 수 있어요.</p>
     </form>`;
-  setTimeout(() => $(S.step === 'phone' ? 'ph' : 'otp')?.focus(), 50);
+  if (S.view === 'login' && !S.keepFocus) setTimeout(() => $(S.step === 'phone' ? 'ph' : 'otp')?.focus(), 50);
+  S.keepFocus = false;
 }
 const friendly = m => /등록되어 있지 않|roster|명부/.test(m || '') ? '학원명부에 등록되어 있지 않습니다. 학원에 문의하시기 바랍니다.'
   : /expired|invalid|Token/i.test(m || '') ? '인증번호가 맞지 않거나 시간이 지났어요. 다시 받아 주세요.'
@@ -405,12 +443,13 @@ const friendly = m => /등록되어 있지 않|roster|명부/.test(m || '') ? '�
   : (m || '잠시 후 다시 시도해 주세요.');
 async function sendOtp(){
   const p = normPh(S.phone);
+  if (!S.cP) { S.msg = '개인정보 수집·이용에 동의해야 인증번호를 보낼 수 있어요.'; return renderLogin(); }
   if (!/^01\d{8,9}$/.test(p)) { S.msg = '휴대폰 번호를 확인해 주세요.'; return renderLogin(); }
   S.busy = true; S.msg = ''; renderLogin();
   const { error } = await sb.auth.signInWithOtp({ phone: e164(p) });
   S.busy = false;
   if (error) { S.msg = friendly(error.message); S.step = 'phone'; return renderLogin(); }
-  S.step = 'otp'; S.msg = ''; renderLogin(); toast('인증번호를 보냈어요.');
+  S.agreed = { m: !!S.cM }; S.step = 'otp'; S.msg = ''; renderLogin(); toast('인증번호를 보냈어요.');
 }
 async function verifyOtp(code){
   if (!/^\d{6}$/.test(code)) { S.msg = '6자리 숫자를 입력해 주세요.'; return renderLogin(); }
@@ -440,6 +479,12 @@ async function enter(first){
     S.view = 'staff'; return render();
   }
   S.role = r.role; S.name = r.name;
+  if (S.agreed) { await sb.rpc('save_consent', { p_version: CONSENT_VER, p_marketing: S.agreed.m, p_ua: navigator.userAgent }); S.agreed = null; }
+  else {
+    const { data: cs } = await sb.rpc('my_consent');
+    const c = Array.isArray(cs) ? cs[0] : cs;
+    if (!c || c.version !== CONSENT_VER) { S.cP = false; S.cM = !!c?.marketing; S.view = 'consent'; S.firstAfter = first; return render(); }
+  }
   const { data: kids } = await sb.from('students').select('id,name,grade,school,attend_code').eq('active', true).order('grade', { ascending: false });
   S.kids = kids || []; S.cur = S.kids[0]?.id || null; S.view = 'app'; S.tab = 'home';
   await initPush();
@@ -625,18 +670,33 @@ async function render(){
 }
 
 /* ── 이벤트 ── */
-document.addEventListener('submit', e => { e.preventDefault();
+document.addEventListener('submit', async e => { e.preventDefault();
+  if (S.view === 'consent') {
+    if (!S.cP || S.busy) return;
+    S.busy = true; renderLogin();
+    const { error } = await sb.rpc('save_consent', { p_version: CONSENT_VER, p_marketing: !!S.cM, p_ua: navigator.userAgent });
+    S.busy = false;
+    if (error) { S.msg = '저장하지 못했어요. 잠시 후 다시 시도해 주세요.'; return renderLogin(); }
+    S.view = 'login'; return enter(S.firstAfter);
+  }
   if (S.step === 'phone') { S.phone = $('ph').value; sendOtp(); } else verifyOtp(normPh($('otp').value)); });
+document.addEventListener('change', e => {
+  const id = e.target.id; if (!['cAll', 'cP', 'cM'].includes(id)) return;
+  if (id === 'cAll') S.cP = S.cM = e.target.checked; else S[id] = e.target.checked;
+  if ($('ph')) S.phone = $('ph').value;
+  S.msg = ''; S.keepFocus = true; renderLogin();
+});
 document.addEventListener('input', e => { if (e.target.id === 'otp' && normPh(e.target.value).length === 6 && !S.busy) verifyOtp(normPh(e.target.value)); });
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   const keep = () => { const y = $('body').scrollTop; render().then(() => $('body').scrollTop = y); };
+  if (b.dataset.tx) { e.preventDefault(); if ($('ph')) S.phone = $('ph').value; S.tx = S.tx === b.dataset.tx ? null : b.dataset.tx; S.keepFocus = true; return renderLogin(); }
   if (b.id === 'reSend') sendOtp();
   else if (b.id === 'chPh') { S.step = 'phone'; S.msg = ''; renderLogin(); }
   else if (b.id === 'pushOn') enablePush();
   else if (b.id === 'pushOff') { await disablePush(); toast('이 휴대폰의 앱 알림을 껐어요.'); keep(); }
   else if (b.id === 'pushTest') { const { error } = await sb.rpc('test_my_push', { p_student: S.cur }); toast(error ? '시험 알림을 보내지 못했어요.' : '시험 알림을 보냈어요. 몇 초 안에 도착해요.'); }
-  else if (b.id === 'logout') { await disablePush(); await sb.auth.signOut(); for (const k in C) delete C[k]; S = { ...S, view: 'login', step: 'phone', msg: '', rv: null, kids: [], cur: null }; render(); }
+  else if (b.id === 'logout') { await disablePush(); await sb.auth.signOut(); for (const k in C) delete C[k]; S = { ...S, view: 'login', step: 'phone', msg: '', rv: null, kids: [], cur: null, cP: false, cM: false, tx: null }; render(); }
   else if (b.dataset.tab) { S.tab = b.dataset.tab; S.rv = null; await render(); $('body').scrollTop = 0; }
   else if (b.dataset.kid) { S.cur = b.dataset.kid; S.rv = null; render(); }
   else if (b.dataset.lf) { S.lf = b.dataset.lf; keep(); }
