@@ -258,13 +258,18 @@ body{background:light-dark(#e9ecf5,#070a17)}
 .cs{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
 .cs .cr{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:14px;cursor:pointer;border-top:1px solid var(--line)}
 .cs .cr:first-child{border-top:0}
-.cs .cr.all{font-weight:700;background:light-dark(#f6f1e3,#221d12)}
+.cs .cr.all{font-weight:700;font-size:16px;padding:15px 16px;background:light-dark(#f6f1e3,#221d12);border-bottom:2px solid var(--gold)}
+.cs .cr.all input{width:24px;height:24px}
+.cs .cr.all small{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:2px}
+.cs .cr.sub{font-size:13px;padding:8px 16px 8px 20px;border-top:0;color:var(--mut)}
+.cs .cr.sub input{width:17px;height:17px}
+.cs .cr.sub span{color:var(--ink)}
 .cs .cr span{flex:1;min-width:0}
 .cs .cr input{width:20px;height:20px;accent-color:var(--navy);flex:none;margin:0}
 .cs .cr em{font-style:normal;font-size:12px;font-weight:700;color:#b3141d;flex:none;width:28px;white-space:nowrap}
 .cs .cr em.opt{color:var(--mut)}
 .cs .cr .tg{margin-left:auto;flex:none;border:0;background:none;color:var(--mut);font-size:12px;text-decoration:underline;padding:4px;cursor:pointer}
-.cs .tx{font-size:12px;line-height:1.6;color:var(--mut);padding:0 14px 12px 44px}
+.cs .tx{font-size:12px;line-height:1.6;color:var(--mut);padding:0 16px 10px 47px}
 .cs .tx b{color:var(--ink);font-weight:600}
 .cs .tx a{color:var(--navy)}
 .cs .u14{font-size:12px;color:#7a5a12;background:#fbf4e2;padding:9px 14px;border-top:1px dashed #c9a24a}
@@ -399,9 +404,9 @@ function consentBox(){
     m: `<b>내용</b> 특강·설명회·새 프로그램 등 학원 홍보 문자<br><b>항목</b> 휴대폰 번호 · <b>기간</b> 동의를 철회할 때까지<br>
         동의하지 않아도 앱은 그대로 쓸 수 있고, 출결·결제 등 꼭 필요한 안내 문자는 계속 받습니다.`
   };
-  const row = (id, tag, op, label, k) => `<label class="cr"><input type="checkbox" id="${id}" ${S[id] ? 'checked' : ''}><em class="${op ? 'opt' : ''}">${tag}</em><span>${label}</span><button type="button" class="tg" data-tx="${k}">${S.tx === k ? '접기' : '보기'}</button></label>${S.tx === k ? `<div class="tx">${T[k]}</div>` : ''}`;
+  const row = (id, tag, op, label, k) => `<label class="cr sub"><input type="checkbox" id="${id}" ${S[id] ? 'checked' : ''}><em class="${op ? 'opt' : ''}">${tag}</em><span>${label}</span><button type="button" class="tg" data-tx="${k}">${S.tx === k ? '접기' : '보기'}</button></label>${S.tx === k ? `<div class="tx">${T[k]}</div>` : ''}`;
   return `<div class="cs">
-    <label class="cr all"><input type="checkbox" id="cAll" ${S.cP && S.cM ? 'checked' : ''}><span>전체 동의</span></label>
+    <label class="cr all"><input type="checkbox" id="cAll" ${S.cP && S.cM ? 'checked' : ''}><span>전체 동의하기<small>아래 필수·선택 항목에 모두 동의합니다</small></span></label>
     ${row('cP', '필수', false, '개인정보 수집·이용 동의', 'p')}
     ${row('cM', '선택', true, '학원 소식·광고 문자 수신 동의', 'm')}
     <div class="u14">만 14세 미만 학생은 <b>보호자 휴대폰 번호</b>로 가입해 주세요. 보호자의 동의가 필요합니다.</div>
