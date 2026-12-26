@@ -128,6 +128,20 @@ td small{display:block;color:var(--mut);font-size:11px}
 .tp .pv{font-size:12px;color:var(--mut);margin-top:6px}
 .sbtn{border:0;border-radius:10px;padding:9px 16px;min-height:42px;background:var(--navy);color:#fff;font-weight:700}
 .hint2{font-size:12px;color:var(--mut);margin-top:6px}
+.csum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.csum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.csum b{display:block;font-size:24px;color:light-dark(var(--navy),#fff)}.csum small{font-size:12px;color:var(--mut)}
+@media(max-width:700px){.csum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cst{width:100%;border-collapse:collapse;font-size:13px}
+.cst th,.cst td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;white-space:nowrap}
+.cst th{color:var(--mut);font-weight:600;font-size:12px}
+.cst td.k{white-space:normal}
+.cst .y{color:#0d7a46;font-weight:700}.cst .n{color:var(--mut)}
+.cst tr.old td{opacity:.5}
+.cstw{overflow-x:auto}
+.csbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.csbar h3{margin:0 auto 0 0}
+.csbar .ghost{min-height:38px}
 .lg{font-size:13px;max-height:560px;overflow:auto}
 .lg .it{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .lg .it .t{color:var(--mut);white-space:nowrap;font-size:12px;width:78px;flex:none}
@@ -203,7 +217,7 @@ async function syncStatus() {
   const mins = Math.round((Date.now() - t) / 60000);
   $('#sync').innerHTML = `<span class="dot ${r.ok ? '' : 'bad'}"></span>노션 동기화 ${mins < 1 ? '방금' : mins + '분 전'} ${r.ok ? '' : '· 오류'}
     <button class="ghost syncnow" id="syncNow" title="노션 내용을 지금 바로 불러옵니다 (자동: 10분마다)">↻ 지금 동기화</button>
-    <span class="tabs"><button class="ghost" data-view="" aria-pressed="${!S.tab}">학생 보기</button><button class="ghost" data-view="bc" aria-pressed="${S.tab === 'bc'}">문자 보내기</button><button class="ghost" data-view="msg" aria-pressed="${S.tab === 'msg'}">알림 설정</button></span><button class="ghost" id="logout">로그아웃</button>`;
+    <span class="tabs"><button class="ghost" data-view="" aria-pressed="${!S.tab}">학생 보기</button><button class="ghost" data-view="bc" aria-pressed="${S.tab === 'bc'}">문자 보내기</button><button class="ghost" data-view="msg" aria-pressed="${S.tab === 'msg'}">알림 설정</button><button class="ghost" data-view="cs" aria-pressed="${S.tab === 'cs'}">동의 기록</button></span><button class="ghost" id="logout">로그아웃</button>`;
   return r;
 }
 
@@ -286,6 +300,70 @@ async function msgView() {
         <span class="m"><b class="s-${x.status}">${({ sent: '발송', failed: '실패', skipped: '건너뜀', queued: '대기' })[x.status] || x.status}</b> · ${x.channel === 'sms' ? '문자' : '푸시'} · ${esc(x.kind)} ${esc(nm(x.student_id))} ${esc(x.to_masked || '')}
           <small>${esc(x.error || x.body || '')}</small></span></div>`).join('') : '<p class="empty">아직 발송 기록이 없습니다</p>'}</div>
     </section></div>`;
+}
+
+/* ── 개인정보 동의 기록 ── */
+const CS = { rows: [] };
+const csPh = v => (v || '').replace(/^82/, '0').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+const csDt = v => new Date(v).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+const csWho = r => r.role === 'student' ? '학생 본인' : r.role === 'parent' ? '보호자' : (r.role || '');
+const csDev = ua => !ua ? '' : /iPhone|iPad/.test(ua) ? '아이폰' : /Android/.test(ua) ? '안드로이드' : /Windows|Macintosh/.test(ua) ? 'PC' : '기타';
+async function csView() {
+  app.innerHTML = '<p class="empty">불러오는 중…</p>';
+  const { data, error } = await sb.rpc('admin_consents');
+  if (error) { app.innerHTML = `<p class="empty">불러오지 못했습니다: ${esc(error.message)}</p>`; return; }
+  CS.rows = data || [];
+  const seen = new Set(); CS.rows.forEach(r => { r.latest = !seen.has(r.user_id); seen.add(r.user_id); });
+  const L = CS.rows.filter(r => r.latest);
+  const linked = new Set(); L.forEach(r => (r.children || '').split('·').filter(Boolean).forEach(n => linked.add(n)));
+  const noC = D.students.filter(s => !linked.has(s.name)).length;
+  app.innerHTML = `<div class="csum">
+      <div><b>${L.length}</b><small>동의한 사람 (보호자·학생)</small></div>
+      <div><b>${L.filter(r => r.marketing).length}</b><small>광고 문자 수신 동의</small></div>
+      <div><b>${linked.size}</b><small>동의가 연결된 학생</small></div>
+      <div><b>${noC}</b><small>아직 동의 기록 없는 학생</small></div></div>
+    <section class="panel">
+      <div class="csbar"><h3>개인정보 동의 기록</h3>
+        <button class="ghost" id="csCsv">엑셀로 받기</button><button class="ghost" id="csPrint">인쇄·PDF로 제출용 만들기</button></div>
+      <div class="hint2" style="margin:0 0 10px">앱 가입 때 동의한 내용이 시각과 함께 자동으로 쌓입니다. 광고 수신을 바꾸면 새 줄이 생기고, 예전 기록은 흐리게 남습니다.</div>
+      <div class="cstw">${CS.rows.length ? `<table class="cst"><thead><tr><th>동의 일시</th><th>구분</th><th>연결 학생</th><th>휴대폰</th><th>필수 동의</th><th>광고 수신</th><th>기기</th><th>동의서 버전</th></tr></thead><tbody>
+        ${CS.rows.map(r => `<tr class="${r.latest ? '' : 'old'}"><td>${csDt(r.agreed_at)}</td><td>${csWho(r)}</td><td class="k">${esc(r.children || '')}</td><td>${esc(csPh(r.phone))}</td>
+          <td class="y">동의</td><td class="${r.marketing ? 'y' : 'n'}">${r.marketing ? '동의' : '미동의'}</td><td>${csDev(r.user_agent)}</td><td>${esc(r.version)}</td></tr>`).join('')}
+      </tbody></table>` : '<p class="empty">아직 동의 기록이 없습니다. 학부모님·학생이 앱에 가입하면 여기에 쌓입니다.</p>'}</div>
+    </section>`;
+}
+function csCsv() {
+  const head = ['동의 일시', '구분', '연결 학생', '휴대폰', '필수(개인정보 수집·이용)', '선택(광고 문자 수신)', '기기', '동의서 버전', '최신 여부'];
+  const q = v => `"${String(v ?? '').replaceAll('"', '""')}"`;
+  const lines = [head, ...CS.rows.map(r => [csDt(r.agreed_at), csWho(r), r.children || '', csPh(r.phone), '동의', r.marketing ? '동의' : '미동의', csDev(r.user_agent), r.version, r.latest ? '최신' : '이전 기록'])];
+  const blob = new Blob(['\ufeff' + lines.map(l => l.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `에이블학원_개인정보동의기록_${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function csPrint() {
+  const L = CS.rows.filter(r => r.latest);
+  const w = window.open('', '_blank'); if (!w) return alert('팝업이 막혀 있습니다. 팝업을 허용해 주세요.');
+  const base = location.href.replace(/[^/]*$/, '');
+  w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>개인정보 동의 확인서</title><base href="${base}">
+  <style>@font-face{font-family:GS;src:url(assets/GmarketSansMedium.woff2)}@font-face{font-family:GS;src:url(assets/GmarketSansBold.woff2);font-weight:700}
+  @page{size:A4;margin:16mm 14mm}body{font-family:GS,sans-serif;color:#1c2233;font-size:11px;margin:0}
+  header{display:flex;align-items:center;gap:12px;border-bottom:3px solid #b8902f;padding-bottom:10px;margin-bottom:12px}header img{width:44px}
+  h1{font-size:20px;margin:0;color:#1d2b5e}header p{margin:2px 0 0;color:#5d6478}
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.info div{border:1px solid #e3e6ee;border-radius:8px;padding:7px 10px}.info b{display:block;font-size:13px;color:#1d2b5e}
+  table{width:100%;border-collapse:collapse}th,td{border:1px solid #d9dde8;padding:5px 6px;text-align:left}th{background:#f3eedf}tr{break-inside:avoid}
+  .note{margin-top:12px;color:#5d6478;line-height:1.6}.sign{margin-top:22px;display:flex;justify-content:flex-end;gap:30px;font-size:12px}
+  footer{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;font-size:9px;color:#8a90a2}</style></head><body>
+  <header><img src="assets/logo_gold.png" alt=""><div><h1>개인정보 수집·이용 동의 확인서</h1><p>에이블학원 × 메이드북까페 · 학부모·학생 앱 전자 동의 기록</p></div></header>
+  <div class="info"><div>출력 일시<b>${csDt(new Date())}</b></div><div>동의한 사람<b>${L.length}명 (광고 수신 ${L.filter(r => r.marketing).length}명)</b></div><div>개인정보 보호책임자<b>김경미 (원장) · 02-3394-7121</b></div></div>
+  <table><thead><tr><th>No</th><th>동의 일시</th><th>구분</th><th>연결 학생</th><th>휴대폰</th><th>필수</th><th>광고 수신</th><th>동의서 버전</th></tr></thead><tbody>
+  ${L.map((r, i) => `<tr><td>${i + 1}</td><td>${csDt(r.agreed_at)}</td><td>${csWho(r)}</td><td>${esc(r.children || '')}</td><td>${esc(csPh(r.phone))}</td><td>동의</td><td>${r.marketing ? '동의' : '미동의'}</td><td>${esc(r.version)}</td></tr>`).join('')}
+  </tbody></table>
+  <div class="note">· 위 기록은 휴대폰 본인 인증 후 앱 가입 화면에서 정보주체(만 14세 미만은 보호자)가 직접 동의한 내용이며, 동의 시각이 서버에 자동 저장됩니다.<br>
+  · 동의 내용 전문: ablemade.github.io/app/privacy.html (동의서 버전 ${esc(L[0]?.version || '')})</div>
+  <div class="sign"><span>확인자: 에이블학원 원장 김경미</span><span>(서명)</span></div>
+  <footer><span>메이드북까페는 <b>완성</b>!</span><span><b>에이블</b>은 <b>정성</b>입니다.</span></footer>
+  <script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))<\/script></body></html>`);
+  w.document.close();
 }
 
 /* ── 단체 문자 보내기 ── */
@@ -422,6 +500,7 @@ document.addEventListener('change', async e => {
 function render() {
   if (S.tab === 'msg') return msgView();
   if (S.tab === 'bc') return bcView();
+  if (S.tab === 'cs') return csView();
   const inGrade = D.students.filter(s => s.grade === S.grade);
   const gradeBtns = GRADES.filter(g => D.students.some(s => s.grade === g))
     .map(g => `<button data-grade="${g}" aria-pressed="${S.grade === g}">${g}<small style="margin-left:4px;opacity:.7">${D.students.filter(s => s.grade === g).length}</small></button>`).join('');
@@ -539,6 +618,8 @@ document.addEventListener('click', async e => {
     const { error } = await sb.from('message_templates').update(patch).eq('key', b.dataset.save);
     b.textContent = error ? '실패' : '저장됨'; setTimeout(() => msgView(), 700); return;
   }
+  if (b.id === 'csCsv') return csCsv();
+  if (b.id === 'csPrint') return csPrint();
   if (b.id === 'tsend') {
     const ph = $('#tph').value.replace(/\D/g, '');
     if (!/^01\d{8,9}$/.test(ph)) { $('#tmsg').textContent = '휴대폰 번호를 확인해 주세요.'; return; }
