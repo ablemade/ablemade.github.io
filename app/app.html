@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>에이블학원</title>
+<meta name="theme-color" content="#1d2b5e">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="assets/icon192.png">
+<link rel="apple-touch-icon" href="assets/icon192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="에이블학원">
+<style>
+<style>
+@font-face{font-family:GS;src:url(assets/GmarketSansMedium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:GS;src:url(assets/GmarketSansBold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--navy:#1d2b5e;--gold:#c9a24a;--red:#e2232f;--bg:light-dark(#f7f8fc,#0c1022);--card:light-dark(#fff,#161c36);--ink:light-dark(#141a33,#eef0fa);--mut:light-dark(#68708c,#9aa3c4);--line:light-dark(#e3e6ef,#262d50);--soft:light-dark(#f4f5fa,#1c2342)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:500 15px/1.5 GS,"Gmarket Sans TTF Medium",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.b{font-family:GS,"Gmarket Sans TTF Bold",sans-serif;font-weight:700}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scr{height:100%;border-radius:34px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.top{background:light-dark(#fff,#161c36);color:var(--ink);padding:16px 18px;flex:none;display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--gold)}
+.top img{width:46px;height:46px;flex:none}
+.top h2{margin:0;font-size:19px;line-height:1.2;color:light-dark(var(--navy),#fff)}
+.top p{margin:3px 0 0;font-size:12px;color:var(--mut)}
+.top .out{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:6px 10px;font-size:12px;min-height:34px;flex:none}
+.body{flex:1;overflow-y:auto;padding:14px}
+.nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-top:1px solid var(--line);flex:none}
+.nav button{background:none;border:0;color:var(--mut);padding:10px 2px 14px;font-size:12px;min-height:56px;display:grid;justify-items:center;gap:3px}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current=true]{color:var(--navy);font-weight:700}
+:root .nav button[aria-current=true]{color:light-dark(var(--navy),var(--gold))}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.card h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.in{background:#e6f6ee;color:#0d7a46}.outp{background:#e8ecfa;color:var(--navy)}.late{background:#fff1d9;color:#9a5b00}.abs{background:#fde4e5;color:#b3141d}.gd{background:#f6edd6;color:#7a5a12}
+.big{font-size:28px;line-height:1.1}
+.status{background:var(--navy);color:#fff;border:0;border-top:6px solid var(--gold)}
+.status .mut{color:#c9cfea}
+.mut{color:var(--mut);font-size:13px}
+.list>div{padding:10px 0;border-top:1px solid var(--line)}.list>div:first-of-type{border-top:0}
+.btn{border:0;border-radius:12px;padding:10px 14px;min-height:44px;background:var(--navy);color:#fff}
+.btn.r{background:var(--red)}.btn.g{background:var(--soft);color:var(--ink)}.btn.au{background:var(--gold);color:#1d2b5e;font-weight:700}
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.chips button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px}.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
+.sel{margin:0 2px 10px;font-size:16px}.fl .seg{margin:4px 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.fl .seg.c{grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 0}.fl .seg button{padding:8px 4px;border-radius:12px;font-size:13px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fl .seg button .cn{font-size:11px;opacity:.75;margin-left:2px}
+.hw{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.hw:first-of-type{border-top:0}
+.hw input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.hw.done span{text-decoration:line-through;color:var(--mut)}
+.toast{position:absolute;left:10px;right:10px;top:10px;background:light-dark(#ffffffee,#1c2342ee);backdrop-filter:blur(8px);border-radius:16px;padding:12px;box-shadow:0 10px 30px #0004;display:flex;gap:10px;align-items:center;transform:translateY(-130%);transition:transform .35s;z-index:5;color:var(--ink)}
+.toast.on{transform:none}
+.toast img{width:36px;height:36px;border-radius:10px;background:var(--navy);padding:3px;flex:none}
+.chart{width:100%;height:150px;display:block}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+textarea,input[type=text],input[type=tel],input[type=password],input[type=number],select{font:inherit;font-size:16px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.sample{font-size:12px;color:var(--mut);text-align:center;margin:4px 0 8px}
+.cmt{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin-top:8px}
+.mascot{display:flex;gap:10px;align-items:center}.mascot img{width:58px;flex:none}
+/* 로그인 */
+.login{position:absolute;inset:0;background:light-dark(linear-gradient(180deg,#fffdf7 0%,#fbf3df 55%,#f4e6c2 100%),linear-gradient(180deg,#1f2747,#2a3150));color:var(--ink);display:flex;flex-direction:column;overflow-y:auto;z-index:4}
+.login[hidden]{display:none}
+.btn:disabled{background:var(--soft);color:var(--mut);cursor:not-allowed}
+.rep{background:linear-gradient(135deg,#1d2b5e,#2a3a78);color:#fff;border:0;border-top:6px solid var(--gold)}
+.rep .mut{color:#c9cfea}
+.rep .n{font-size:30px;color:var(--gold);line-height:1}
+.rv{position:absolute;inset:0;background:var(--bg);z-index:6;display:flex;flex-direction:column}
+.rv[hidden]{display:none}
+.rv .rh{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--gold)}
+.rv .rh img{width:40px}.rv .rh b{font-size:17px}
+.rv .rh button{margin-left:auto;background:none;border:1px solid #ffffff50;color:#fff;border-radius:99px;min-height:36px;padding:4px 12px}
+.rv .rb{flex:1;overflow-y:auto;padding:14px}
+.sub{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.sub:first-of-type{border-top:0}
+.sub b{color:light-dark(var(--navy),var(--gold))}
+table.g{width:100%;border-collapse:collapse;font-size:13px;text-align:center}table.g th,table.g td{border-bottom:1px solid var(--line);padding:7px 2px}table.g th{color:var(--mut);font-weight:500}
+.btn.f1{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}.rep .btn:disabled{background:#ffffff14;color:#9aa3c4;border:1px dashed #ffffff30}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.kp div{background:#ffffff14;border-radius:10px;padding:8px;font-size:13px;text-align:center;line-height:1.35}
+.rl>div{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.rl>div:first-of-type{border-top:0}
+.login .hero{text-align:center;padding:34px 20px 18px}
+.login .hero img{width:118px;height:118px}
+.login .hero h2{margin:12px 0 2px;font-size:22px;color:light-dark(var(--navy),#fff)}
+.login .hero p{margin:0;color:light-dark(#a07c28,var(--gold));font-size:13px}
+.login .hero img{filter:drop-shadow(0 8px 18px #c9a24a55)}
+.login form{background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px #c9a24a22;padding:20px 18px 24px;flex:1}
+.ltabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.ltabs button{border:0;background:none;border-radius:9px;min-height:40px;color:var(--mut)}
+.ltabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin:12px 0}
+.chk input{width:20px;height:20px;accent-color:var(--navy)}
+.link{background:none;border:0;color:light-dark(var(--navy),var(--gold));text-decoration:underline;padding:8px 0;min-height:40px}
+.login .ablei{position:absolute;right:16px;top:26px;width:80px}
+/* v0.5 추가 */
+.h3c{display:flex;align-items:center;gap:8px}.h3c::before{content:"";width:6px;height:16px;border-radius:3px;background:var(--gold)}
+.use{display:grid;grid-template-columns:1fr 1fr;gap:8px}.use div{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.use .ua{background:linear-gradient(150deg,var(--mc),var(--md));color:#fff}.use .um{background:linear-gradient(150deg,#d9b866,#b58c33);color:#1d2b5e}
+.use small{font-size:12px;opacity:.85}.use b{font-size:20px;white-space:nowrap;line-height:1.15}.use b.s2{font-size:15px;opacity:.92}
+.sbx{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start;padding:11px 12px;border-radius:12px;margin-top:8px;border-left:4px solid}
+.sbx b{font-size:15px}.sbx span{font-size:14px;line-height:1.55}
+.sbx.s-k{background:light-dark(#eaf6ef,#17302a);border-color:#15803d}.sbx.s-k b{color:light-dark(#15803d,#86efac)}
+.sbx.s-e{background:var(--el);border-color:var(--ec)}.sbx.s-e b{color:var(--et)}
+.sbx.s-m{background:var(--ml);border-color:var(--mc)}.sbx.s-m b{color:var(--mt)}
+.sbx.s-o{background:var(--soft);border-color:var(--gold)}
+.plan{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fbf4e2,#2f2816);border:1px solid #c9a24a66;border-radius:14px;padding:12px}
+.plan .pi{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1d2b5e;display:grid;place-items:center;font-weight:700;flex:none}.plan p{margin:0;line-height:1.6}
+.g2{border-radius:12px;overflow:hidden}.g2 th{background:var(--navy);color:#fff!important;font-weight:700;padding:9px 4px;border:0}.g2 th:last-child{background:#2f3f86}
+.g2 td{padding:10px 4px}.g2 td.nw{font-size:16px;background:light-dark(#f4f6fd,#1c2342)}.g2 .up{color:#15803d;font-size:10px;margin-left:3px}
+.g2 tr.avg td{background:light-dark(#fbf4e2,#2f2816);border-bottom:0}.g2 tr.avg td.b:last-child{color:light-dark(var(--navy),var(--gold))}
+.gd2{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.gd2.s-k{background:#15803d}.gd2.s-e{background:var(--ec)}.gd2.s-m{background:var(--mc)}
+.crow{display:block;margin-top:10px}.cl2{display:flex;align-items:center;gap:6px;margin:0 0 5px 2px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--mt)}.crow.e .cl2{color:var(--et)}
+.fl .seg.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0;flex:1}
+.fl .seg.c4 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;line-height:1.15}.fl .seg.c4 button b{font-size:12px;letter-spacing:-.4px;white-space:nowrap}.fl .seg.c4 .cn{margin:0;font-size:11px}
+.crow.m .seg.c4 button[aria-pressed=true]{background:var(--mc);border-color:var(--mc)}.crow.e .seg.c4 button[aria-pressed=true],.crow .seg.c4 button.ce[aria-pressed=true]{background:var(--ec);border-color:var(--ec)}.crow.sp .seg.c4{grid-template-columns:repeat(3,minmax(0,1fr))}.crow.sp .cl2{color:#a0761a}.crow.sp .dt{background:var(--gold)}.crow .seg.c4 button{padding-left:2px;padding-right:2px}.crow .seg.c4 button b{font-size:12px;letter-spacing:-.04em;white-space:nowrap}@media (max-width:390px){.crow .seg.c4 button b{font-size:10px;letter-spacing:-.05em}}
+.evl{margin-top:4px}
+.evr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-decoration:none;color:var(--ink);text-align:left}
+.evr:first-of-type{border-top:0;margin-top:6px}
+.evr .ei{width:96px;height:96px;border-radius:14px;overflow:hidden;flex:none;border:1px solid var(--line);box-shadow:0 6px 14px -10px #1d2b5e}
+.evr .ei img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.evr .ec{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.evr .etr{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.evr .et{font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:#1d2b5e;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.evr b{font-size:16px}.evr small{font-size:13px;color:var(--mut);line-height:1.4}
+.evr em{font-style:normal;font-size:12px;font-weight:700;color:light-dark(var(--navy),var(--gold))}
+.hpb{display:block;position:relative;border-radius:20px;overflow:hidden;margin:4px 0 12px;border-top:6px solid var(--gold);text-decoration:none;box-shadow:0 12px 24px -16px #1d2b5e}
+.hpb img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+.hpc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:linear-gradient(140deg,#1d2b5e,#2f3f86);color:#fff}
+.hpc span{display:flex;flex-direction:column}.hpc small{font-size:11px;color:#e9dcb8}.hpc b{font-size:19px;white-space:nowrap}.hpc i{font-style:normal;font-size:12px;background:var(--gold);color:#1d2b5e;padding:6px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+.cta{border-top:6px solid var(--gold)}
+.tels{display:grid;gap:8px;margin-top:12px}
+.tels a{display:flex;align-items:center;gap:9px;padding:12px 10px;border-radius:14px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:56px}
+.tels .ic{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;flex:none}.tels .ic.m{background:var(--gold);color:var(--navy)}.tels .ic svg{width:18px;height:18px}
+.tels small{display:block;font-size:11px;color:var(--mut)}.tels b{font-size:17px;white-space:nowrap}.tels a::after{content:'전화하기 ›';margin-left:auto;font-size:12px;color:light-dark(var(--navy),var(--gold));font-weight:700}
+.way{display:block;margin-top:10px;font-size:13px;color:var(--mut);text-decoration:none;padding:6px 0}
+.hh{display:flex;align-items:center;margin:20px 2px 8px}.hh h3{margin:0;font-size:16px}.hnav{margin-left:auto;display:flex;gap:6px}
+.hb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.evc{flex:0 0 78%;scroll-snap-align:start;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;text-align:left;box-shadow:0 10px 22px -16px #1d2b5e}
+.evc .ei{display:block;position:relative;aspect-ratio:1/1;background:#1d2b5e}.evc img{width:100%;height:100%;object-fit:cover;display:block}
+.evc .etr{display:flex;align-items:center;gap:7px}.evc .et{font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:#1d2b5e;padding:5px 8px;border-radius:99px;flex:none;white-space:nowrap}
+.evc .ec{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;border-top:3px solid var(--gold)}.evc .ec b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evc .ec small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evc .ec small{font-size:13px;color:var(--mut)}.evc .ec em{font-style:normal;font-size:13px;color:light-dark(var(--navy),var(--gold));margin-top:4px;font-weight:700}
+.lk{margin-left:auto;background:none;border:0;color:light-dark(var(--navy),var(--gold));font-size:13px;text-decoration:none;padding:6px 0;min-height:32px;font-weight:700}
+.nr{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;color:var(--ink);text-align:left;min-height:44px}.nr:first-of-type{margin-top:6px}
+.nr b{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br{display:flex;align-items:center;gap:8px;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}.br:first-of-type{margin-top:6px}
+.bc{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;background:#03c75a1a;color:#03a14a;flex:none}
+.bt{flex:1;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ch2{color:var(--mut);font-size:20px}
+.bban{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;text-decoration:none;border-radius:20px;overflow:hidden;margin-bottom:12px;padding:16px 0 0 16px;min-height:150px;color:#fff;
+ background:radial-gradient(circle at 85% 20%,#c9a24a55,#0000 45%),linear-gradient(140deg,#1d2b5e,#2f3f86);border-top:6px solid var(--gold)}
+.bban span{display:flex;flex-direction:column;gap:3px;padding-bottom:16px}.bban small{font-size:12px;color:#d7dcf2}.bban b{font-size:22px}.bban em{font-style:normal;font-size:13px;color:#e9dcb8}
+.bban i{font-style:normal;white-space:nowrap;margin-top:8px;font-size:12px;background:#03c75a;color:#fff;padding:6px 10px;border-radius:99px;align-self:flex-start;font-weight:700}
+.bban img{width:108px;flex:none;filter:drop-shadow(0 6px 12px #0006)}
+.hlinks{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12px;color:var(--mut);padding:2px 0 16px}.hlinks a{color:var(--mut)}
+.rv .status{border-top-width:10px}
+.kp2 small{font-size:11px;color:#ffffffb3;white-space:nowrap;margin-top:-3px}
+.dtg{display:block;width:100%;margin-top:14px;min-height:42px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:14px}
+.dtg:hover{background:#ffffff24}
+.dlog .dh,.dlog .dr{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:6px;align-items:center;text-align:center}
+.dlog .dh{margin-top:12px;padding:6px 0;border-bottom:2px solid var(--line);font-size:12px;color:var(--mut)}.dlog .dh span:first-child,.dlog .dr .dd{text-align:left}
+.dlog .dr{padding:9px 0;border-bottom:1px solid var(--line)}.dlog .dr:last-child{border-bottom:0}
+.dd small{display:inline-block;margin-left:4px;font-size:11px;color:var(--mut);font-weight:500}
+.ch{font-style:normal;display:inline-block;font-size:12px;line-height:1;padding:6px 8px;border-radius:99px;white-space:nowrap;font-weight:700}
+.a-ok,.h-ok,.p-ok{background:#e3f5ea;color:#0d7a46}.a-lt,.a-lv,.h-pt{background:#fff1d9;color:#9a5b00}.a-ab,.h-no{background:#eceef3;color:#5b6276}.p-pt{background:var(--soft);color:var(--mut)}.p-no{background:#fff1d9;color:#9a5b00}
+.dlog.e5 .dh,.dlog.e5 .dr{grid-template-columns:64px repeat(3,minmax(0,1fr)) 40px;gap:2px}.dlog .dd{white-space:nowrap}.dlog.e5 .dd{font-size:14px}.dlog.e5 .dd small{margin-left:2px}.dlog.e5 .ch{padding:6px 6px}.wd2{font-size:14px}.wd2 small{font-size:10px;color:var(--mut)}
+.gh{display:flex;align-items:center;font-size:15px;font-weight:700;margin:14px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--mc);color:var(--mt)}.gh.e{border-color:var(--ec);color:var(--et)}
+.gh span:last-child{margin-left:auto;font-size:12px;font-weight:500;color:var(--mut)}
+.seg2.dn{gap:1px}.seg2.dn i{border-radius:2px;border-width:0}.seg2.dn i.c{border-width:1px}
+.area{font-size:12px;line-height:1;padding:5px 9px;border-radius:99px;font-weight:700;flex:none;background:var(--el);color:var(--et)}
+.bk.m .tt b,.bk.m .pc{color:var(--mt)}.bk.e .tt b,.bk.e .pc{color:var(--et)}
+.bk.e .ty.t1,.crs.e .ty.t1{background:var(--ec)}.bk.m .ty.t1,.crs.m .ty.t1{background:var(--mc)}
+.crs.m .ur{color:var(--mt)!important}.crs.e .ur{color:var(--et)!important}
+.bk .wr{color:#b45309!important}
+.crs+.crs{margin-top:14px}.crs .ch{display:flex;align-items:center;gap:7px}
+.ty{font-size:12px;line-height:1;padding:5px 9px;border-radius:99px;font-weight:700;flex:none}
+.ty.t1{background:var(--navy);color:#fff}.ty.t2{background:var(--gold);color:#1d2b5e}.ty.t3{background:transparent;color:light-dark(var(--navy),var(--gold));border:1.5px solid var(--gold);padding:4px 8px}
+.op{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin-top:12px}.op:first-of-type{margin-top:4px}
+.op b{display:block;font-size:15px;color:light-dark(var(--navy),var(--gold))}.op p{margin:4px 0 0;line-height:1.6}
+.kp2{gap:0;margin-top:12px}.kp2 div{padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;border-radius:0}
+.kp2 div+div{border-left:1px solid #ffffff26}
+.kp2 span{font-size:14px;line-height:1;white-space:nowrap;padding:7px 12px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff40;color:#fff}.status.eng .kp2 span{color:#fff}
+.kp2 b{font-size:24px;line-height:1.1;color:#fff}
+/* 과목 색 체계: 수학 = 블루, 영어 = 레드 (모든 화면 공통) */
+:root{--mc:#2f3f86;--md:#1a2552;--ml:light-dark(#e6eaf8,#252f63);--mt:light-dark(#2f3f86,#c3ccf0);--ec:#b3141d;--ed:#5c0e14;--el:light-dark(#fce6e7,#4a181c);--et:light-dark(#b3141d,#f5c2c5)}
+.sj-m{background:var(--ml)!important;color:var(--mt)!important}.sj-e{background:var(--el)!important;color:var(--et)!important}
+.gm{background:linear-gradient(150deg,var(--mc),var(--md))!important}.ge{background:linear-gradient(150deg,#a3232c,var(--ed))!important}
+.dt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 1.5px #fff}.dt.m{background:var(--mc)}.dt.e{background:var(--ec)}
+.crs.m{border-left-color:var(--mc)}.crs.e{border-left-color:var(--ec)}
+.rv .rh.m{background:linear-gradient(150deg,var(--mc),var(--md))}.rv .rh.e{background:linear-gradient(150deg,#a3232c,var(--ed))}
+.rep .tri{width:34px;color:var(--gold);opacity:.9;flex:none}.rep .tri svg{display:block;width:34px}
+.rtile{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;text-align:left;min-height:76px;padding:12px 10px;border-radius:16px;border:1px solid #c9a24a99;color:#fff;
+ background:linear-gradient(150deg,var(--mc) 0%,var(--md) 70%);box-shadow:inset 0 1px 0 #ffffff26,0 8px 18px -10px #000}
+.rtile.e{background:linear-gradient(150deg,#a3232c 0%,var(--ed) 75%)}
+.rtile::after{content:"";position:absolute;right:-14px;bottom:-22px;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:44px solid #c9a24a1f}
+.rtile .em{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;flex:none;background:#00000026}
+.rtile .em b{color:var(--gold);font:700 17px/1 Georgia,serif}
+.rtile .tx{display:flex;flex-direction:column;min-width:0}.rtile .tx b{font-size:17px}.rtile .tx small{font-size:12px;color:#e9dcb8;margin-top:3px;white-space:nowrap}
+.rtile .ar{position:absolute;right:12px;top:10px;color:var(--gold);font-size:16px}
+.rtile:disabled{background:#ffffff0f;border:1px dashed #ffffff33;box-shadow:none;cursor:not-allowed}.rtile:disabled .em{border-color:#ffffff40}.rtile:disabled .em b{color:#ffffff60}.rtile:disabled .tx small{color:#9aa3c4}
+.rtile:not(:disabled):active{transform:translateY(1px)}
+.seg2{display:flex;gap:3px;margin:8px 0 6px}.seg2 i{flex:1;height:12px;border-radius:3px;background:var(--soft);border:1px solid var(--line)}
+.seg2 i.d{background:var(--mc);border-color:var(--mc)}.seg2.e i.d{background:var(--ec);border-color:var(--ec)}
+.seg2 i.c{background:repeating-linear-gradient(135deg,#c8d0ee 0 4px,#fff 4px 8px);border-color:var(--mc)}.seg2.e i.c{background:repeating-linear-gradient(135deg,#f6c3c6 0 4px,#fff 4px 8px);border-color:var(--ec)}
+.seg2 i.g{outline:2px solid var(--gold);outline-offset:1px}
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:14px}
+.sbt{background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700}
+.sbt.e{color:var(--ec)}.sbt .dot{width:9px;height:9px;border-radius:50%;background:var(--mc)}.sbt.e .dot{background:var(--ec)}
+.rep .sbt:disabled{background:#ffffff14;color:#9aa3c4;border:1px dashed #ffffff30}.rep .sbt:disabled .dot{opacity:.4}
+.btn.sm{min-height:36px;padding:5px 10px;font-size:12px;white-space:nowrap}.btn.sm.m{background:linear-gradient(150deg,var(--mc),var(--md));border:1px solid #c9a24a99}.btn.sm.e{background:linear-gradient(150deg,#a3232c,var(--ed));border:1px solid #c9a24a99}.btn.sm.m::after,.btn.sm.e::after{content:' →';color:var(--gold)}
+.status.eng{background:linear-gradient(150deg,#a3232c,var(--ed))}.status.mth{background:linear-gradient(150deg,var(--mc),var(--md))}
+.dd .lt{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--gold);margin-top:1px;letter-spacing:-.02em}.bk .bkn{font-size:12px;color:var(--mut);margin:-2px 0 4px}.crs .bkn{font-size:12px;color:var(--mut);margin-top:2px}.crs{border-left:3px solid var(--gold);padding:2px 0 2px 12px}.crs .cl{font-size:13px;color:var(--mut)}.crs .ur{font-size:17px;margin-top:3px;color:light-dark(var(--navy),#fff)}.crs .ur span{color:var(--gold);margin:0 4px}
+.bk{padding:11px 0;border-top:1px solid var(--line)}.bk:first-of-type{border-top:0}
+.bk .tt{display:flex;align-items:center;gap:6px}.bk .tt b{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk .pc{font-size:20px;color:light-dark(var(--navy),var(--gold));flex:none}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:7px 0 5px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#1d2b5e,#3a4c94)}.bar i.e{background:linear-gradient(90deg,#b3141d,#e2232f)}
+.bar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold);text-decoration:none}
+.bk .mt{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--mut)}
+.bk .ok{color:#0d7a46}.bk .wr{color:#b3141d}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:4px}.pg div{background:var(--soft);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}.pg b{display:block;font-size:18px;color:var(--ink)}
+.fl .seg.gr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nav button{font-size:11px}
+.ck{display:flex;gap:12px;align-items:center;width:100%;border:0;border-radius:18px;padding:16px;background:var(--gold);color:#1d2b5e;text-align:left;min-height:64px;box-shadow:0 8px 20px -8px #c9a24a}
+.ck.outk{background:var(--navy);color:#fff}
+.ck .pin{font-size:26px;letter-spacing:3px;background:#ffffff66;border-radius:12px;padding:6px 10px;flex:none}.ck.outk .pin{background:#ffffff1f}
+.ck b{font-size:18px;display:block}.ck small{font-size:12px;opacity:.85}
+.day{margin:14px 2px 6px;font-size:13px;color:var(--mut)}
+.lr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}.lr:first-of-type{border-top:0}
+.lr .sj{font-size:12px;text-align:center;border-radius:8px;padding:4px 0;align-self:start}
+.sj.m{background:var(--ml);color:var(--mt)}.sj.e{background:var(--el);color:var(--et)}.sj.c{background:#f6edd6;color:#7a5a12}
+.lr .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.sync{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:0 2px 10px}
+.sync i{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none}
+/* 키오스크 */
+.kio{position:absolute;inset:0;z-index:5;background:light-dark(linear-gradient(180deg,#fffdf7,#f4e6c2),linear-gradient(#1f2747,#2a3150));display:flex;flex-direction:column;align-items:center;padding:20px 18px;overflow-y:auto;color:var(--ink)}
+.kio[hidden]{display:none}
+.kio .kt{display:flex;align-items:center;gap:10px;align-self:stretch}.kio .kt img{width:44px}
+.kio .disp{text-align:center}
+.kio .clk{margin-left:auto;font-size:26px;color:light-dark(var(--navy),#fff)}
+.disp{font-size:30px;letter-spacing:14px;min-height:48px;margin:8px 0;color:light-dark(var(--navy),#fff)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.pad button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.pad button.k2{font-size:14px;color:var(--mut)}
+.kres{background:var(--card);border-radius:18px;padding:16px;width:100%;text-align:center;border:1px solid var(--line)}/* ── 실사용 앱 레이아웃 (시안의 휴대폰 틀 대신 화면 전체) ── */
+html,body{height:100%}
+body{background:light-dark(#e9ecf5,#070a17)}
+.scr{height:100vh;height:100dvh;max-width:560px;margin:0 auto;border-radius:0;box-shadow:0 0 40px -20px #1d2b5e55}
+.top{padding-top:max(16px,env(safe-area-inset-top))}
+.nav{padding-bottom:env(safe-area-inset-bottom)}
+.login{overflow-y:auto}
+.login form{display:block}
+.login .otp{letter-spacing:8px;font-size:22px;text-align:center}
+.login .err{color:#b3141d;font-size:13px;min-height:1.3em;margin:8px 0 0}
+.login .ok2{color:#0d7a46}
+.kids{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.kids button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.kids button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.loading{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+.empty{color:var(--mut);font-size:13px;padding:6px 0}
+.attl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.attl span{font-size:12px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:4px 10px;color:#fff}
+.u2{font-size:13px;margin-top:4px;color:var(--ink)}
+.u2 small{color:var(--mut)}
+.rv .rh button{white-space:nowrap;flex:none}
+.rv .rh>div{min-width:0}
+</style>
+</head>
+<body>
+<div class="scr" id="scr">
+  <div class="toast" id="toast" role="status"><img src="assets/logo_gold.png" alt=""><div><b class="b" style="font-size:13px">에이블학원</b><div id="toastMsg" style="font-size:13px"></div></div></div>
+  <div class="login" id="login" hidden></div>
+  <div class="rv" id="rv" hidden></div>
+  <header class="top"><img src="assets/logo_gold.png" alt="에이블 로고"><div><h2 id="ttl">에이블학원</h2><p id="sub"></p></div><button class="out" id="logout">로그아웃</button></header>
+  <main class="body" id="body"><div class="loading">불러오는 중…</div></main>
+  <nav class="nav" id="nav"></nav>
+</div>
+<script src="assets/supabase.js"></script>
+<script>
+{
+const SB_URL = 'https://gnnafzhpquhsxvkhegtp.supabase.co';
+const SB_KEY = 'sb_publishable_FhwPbtCAiRMrd6T8IAMHUA_Av7xBHPc';
+const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+const $ = i => document.getElementById(i);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',mobile:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'};
+const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${IC[n]}</svg>`;
+const TABS = {
+  parent: [['home','홈','home'],['lesson','수업 기록','list'],['report','리포트','chart'],['news','공지','bell']],
+  student: [['home','오늘','home'],['lesson','수업 기록','list'],['report','내 리포트','chart'],['news','공지','bell']],
+};
+const SUBJ = { m: ['수학','mth'], e: ['영어','eng'] };
+const KEY = { 수학: 'm', 영어: 'e' };
+const TY = { 정규: 't1', 선행: 't2', 특강: 't3' };
+
+/* ── 날짜 도우미 (한국 시간) ── */
+const ymd = d => { const z = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; };
+const md = s => s ? `${+s.slice(5,7)}/${+s.slice(8,10)}` : '';
+const mdK = s => s ? `${+s.slice(5,7)}월 ${+s.slice(8,10)}일` : '';
+const wk = s => '일월화수목금토'[new Date(s + 'T00:00:00').getDay()];
+const hm = t => new Date(t).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Seoul' });
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
+// 출결의 하루는 오전 7시에 시작 (북까페 새벽 하원 반영)
+const dayStart = () => { const now = new Date(); const k = new Date(now.getTime() + 9*3600e3 - 7*3600e3); const s = new Date(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), 7 - 9)); return s; };
+
+/* ── 수업 기록 값 해석 ── */
+const pV = v => typeof v === 'number' ? v : ({'좋음':100,'보통':70,'나쁨':40})[v] ?? (v && /\d/.test(v) ? parseInt(v) : null);
+const hwV = v => ({'100% 완료':100,'부분 미완료':50,'미수행':0})[v] ?? null;
+const attK = v => !v ? null : v === '출석' ? 'ok' : /지각/.test(v) ? 'lt' : /조퇴/.test(v) ? 'lv' : 'ab';
+const avg = a => a.length ? Math.round(a.reduce((x,y) => x+y, 0) / a.length) : null;
+
+let S = { view: 'loading', role: null, name: '', kids: [], cur: null, tab: 'home', lf: '전체', rv: null, dt: false, step: 'phone', phone: '', busy: false, msg: '' };
+const C = {}; // 학생별 데이터 묶음
+
+function toast(m){ $('toastMsg').textContent = m; const t = $('toast'); t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 3400); }
+
+/* ── 앱 알림 (Web Push) ── */
+const VAPID = 'BInYjMoEaI_0VhFwDD-q18auUt7ujCjoPB2l840lY5VY9HfgmnAP9YWH2w6RBzU5LXGP8LAvRbFN5y-nooQmut0';
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+async function pushState(){
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return isIOS && !standalone ? 'ios' : 'unsupported';
+  if (Notification.permission === 'denied') return 'denied';
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = reg && await reg.pushManager.getSubscription();
+  return sub ? 'on' : 'off';
+}
+async function saveSub(sub){ const j = sub.toJSON(); await sb.rpc('save_push_subscription', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }); }
+async function initPush(){
+  try {
+    if ('serviceWorker' in navigator) await navigator.serviceWorker.register('sw.js');
+    S.push = await pushState();
+    if (S.push === 'on') { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await saveSub(sub); }
+  } catch { S.push = 'unsupported'; }
+}
+async function enablePush(){
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { S.push = perm === 'denied' ? 'denied' : 'off'; toast('알림 허용이 필요해요.'); return render(); }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) });
+    await saveSub(sub); S.push = 'on'; toast('이제 이 휴대폰으로 등·하원 알림을 받아요.');
+  } catch (e) { toast('알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요.'); }
+  render();
+}
+async function disablePush(){
+  try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
+    if (sub) { await sb.rpc('remove_push_subscription', { p_endpoint: sub.endpoint }); await sub.unsubscribe(); } } catch {}
+  S.push = 'off';
+}
+const pushCard = () => {
+  const st = S.push;
+  if (!st || st === 'unsupported') return '';
+  const body = st === 'on'
+    ? `<div class="row"><b class="b" style="color:#0d7a46">✓ 이 휴대폰으로 앱 알림을 받고 있어요</b></div>
+       <div class="mut" style="margin-top:4px">등원·하원하면 문자와 함께 앱 알림도 와요.</div>
+       <div style="display:flex;gap:6px;margin-top:10px"><button class="btn g" id="pushTest" style="flex:1">시험 알림 보내기</button><button class="btn g" id="pushOff">알림 끄기</button></div>`
+    : st === 'ios'
+    ? `<b class="b">아이폰은 홈 화면에 추가해야 알림을 받을 수 있어요</b>
+       <div class="mut" style="margin-top:6px">Safari 아래쪽 <b class="b">공유 버튼 → 홈 화면에 추가</b>를 누른 뒤, 홈 화면의 <b class="b">에이블 아이콘</b>으로 열어 주세요. 문자 알림은 지금도 와요.</div>`
+    : st === 'denied'
+    ? `<b class="b">알림이 꺼져 있어요</b>
+       <div class="mut" style="margin-top:6px">휴대폰 설정 → 알림에서 이 앱(또는 크롬)의 알림을 허용하면 앱 알림을 받을 수 있어요. 문자 알림은 계속 와요.</div>`
+    : `<b class="b">등·하원 앱 알림 받기</b>
+       <div class="mut" style="margin-top:4px">문자와 함께 앱으로도 바로 알려 드려요.</div>
+       <button class="btn au" id="pushOn" style="width:100%;margin-top:10px">알림 받기</button>`;
+  return `<div class="card"><div class="mascot"><img src="assets/ablei_s.png" alt=""><div style="flex:1">${body}</div></div></div>`;
+};
+
+/* ── 로그인 (휴대폰 인증) ── */
+const normPh = v => v.replace(/\D/g, '');
+const e164 = v => '+82' + normPh(v).replace(/^0/, '');
+const showPh = v => normPh(v).replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+function renderLogin(){
+  const L = $('login'); L.hidden = S.view !== 'login'; if (L.hidden) return;
+  const body = S.step === 'phone' ? `
+    <h3 style="margin:0 0 4px">휴대폰 번호로 시작하기</h3>
+    <div class="mut" style="margin-bottom:6px">학원에 등록된 학부모님·학생 번호로 인증하면 자녀와 자동으로 연결됩니다.</div>
+    <label class="f" for="ph">휴대폰 번호</label>
+    <input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" value="${esc(S.phone)}">
+    <button class="btn" style="width:100%;margin-top:12px" type="submit" ${S.busy ? 'disabled' : ''}>${S.busy ? '보내는 중…' : '인증번호 받기'}</button>
+    <p class="err">${esc(S.msg)}</p>` : `
+    <h3 style="margin:0 0 4px">인증번호 입력</h3>
+    <div class="mut" style="margin-bottom:6px">${esc(showPh(S.phone))}로 보낸 6자리 숫자를 입력해 주세요. 문자는 학원 대표번호로 갑니다.</div>
+    <label class="f" for="otp">인증번호</label>
+    <input id="otp" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······">
+    <button class="btn au" style="width:100%;margin-top:12px" type="submit" ${S.busy ? 'disabled' : ''}>${S.busy ? '확인 중…' : '확인하고 시작하기'}</button>
+    <p class="err">${esc(S.msg)}</p>
+    <div class="row"><button class="link" type="button" id="reSend">인증번호 다시 받기</button><button class="link" type="button" id="chPh">번호 바꾸기</button></div>`;
+  L.innerHTML = `<div class="hero"><img src="assets/logo_gold_sun.png" alt="에이블 로고"><h2>에이블학원 × 메이드북까페</h2><p>에이블은 정성입니다</p></div>
+    <img class="ablei" src="assets/ablei_s.png" alt="이블이">
+    <form id="lf" novalidate>${body}
+      <p class="mut" style="margin:10px 0 0">아이폰은 Safari에서 <b class="b">공유 → 홈 화면에 추가</b>, 안드로이드는 크롬 <b class="b">⋮ → 홈 화면에 추가</b>로 앱처럼 쓸 수 있어요.</p>
+    </form>`;
+  setTimeout(() => $(S.step === 'phone' ? 'ph' : 'otp')?.focus(), 50);
+}
+const friendly = m => /등록되어 있지 않|roster|명부/.test(m || '') ? '학원명부에 등록되어 있지 않습니다. 학원에 문의하시기 바랍니다.'
+  : /expired|invalid|Token/i.test(m || '') ? '인증번호가 맞지 않거나 시간이 지났어요. 다시 받아 주세요.'
+  : /rate|seconds|after/i.test(m || '') ? '잠시 후 다시 시도해 주세요. (인증번호는 1분에 한 번 보낼 수 있어요)'
+  : (m || '잠시 후 다시 시도해 주세요.');
+async function sendOtp(){
+  const p = normPh(S.phone);
+  if (!/^01\d{8,9}$/.test(p)) { S.msg = '휴대폰 번호를 확인해 주세요.'; return renderLogin(); }
+  S.busy = true; S.msg = ''; renderLogin();
+  const { error } = await sb.auth.signInWithOtp({ phone: e164(p) });
+  S.busy = false;
+  if (error) { S.msg = friendly(error.message); S.step = 'phone'; return renderLogin(); }
+  S.step = 'otp'; S.msg = ''; renderLogin(); toast('인증번호를 보냈어요.');
+}
+async function verifyOtp(code){
+  if (!/^\d{6}$/.test(code)) { S.msg = '6자리 숫자를 입력해 주세요.'; return renderLogin(); }
+  S.busy = true; S.msg = ''; renderLogin();
+  const { error } = await sb.auth.verifyOtp({ phone: e164(S.phone), token: code, type: 'sms' });
+  S.busy = false;
+  if (error) { S.msg = friendly(error.message); return renderLogin(); }
+  await enter(true);
+}
+
+/* ── 로그인 후 ── */
+async function enter(first){
+  const { data, error } = await sb.rpc('claim_account');
+  if (error) { await sb.auth.signOut(); S.view = 'login'; S.step = 'phone'; S.msg = friendly(error.message); return render(); }
+  const r = Array.isArray(data) ? data[0] : data;
+  if (!r || !['parent','student'].includes(r.role)) {
+    await sb.auth.signOut(); S.view = 'login'; S.step = 'phone';
+    S.msg = '이 앱은 학부모님·학생용입니다. 선생님은 관리자 화면을 이용해 주세요.'; return render();
+  }
+  S.role = r.role; S.name = r.name;
+  const { data: kids } = await sb.from('students').select('id,name,grade,school,attend_code').eq('active', true).order('grade', { ascending: false });
+  S.kids = kids || []; S.cur = S.kids[0]?.id || null; S.view = 'app'; S.tab = 'home';
+  await initPush();
+  render();
+  if (first) toast(S.role === 'parent' ? `가입 완료! ${S.kids.map(k => k.name).join(', ')} 학생과 연결되었어요.` : `${S.name} 학생, 환영해요!`);
+}
+
+async function load(id){
+  if (C[id]?.ready) return C[id];
+  const [en, at, ls, rp, fr, pg] = await Promise.all([
+    sb.from('enrollments').select('classes(name,subject,kind)').eq('student_id', id),
+    sb.from('attendance').select('kind,at').eq('student_id', id).gte('at', new Date(Date.now() - 31*864e5).toISOString()).order('at', { ascending: false }),
+    sb.from('lessons').select('*').eq('student_id', id).gte('lesson_date', daysAgo(90)).order('lesson_date', { ascending: false }),
+    sb.from('reports').select('*').eq('student_id', id).eq('published', true).order('period_to', { ascending: false }),
+    sb.from('first_reports').select('completed,content,updated_at').eq('student_id', id).maybeSingle(),
+    sb.from('student_book_progress').select('*').eq('student_id', id).order('last_date', { ascending: false }),
+  ]);
+  C[id] = { ready: true, cls: (en.data || []).map(x => x.classes).filter(Boolean), att: at.data || [], lessons: ls.data || [],
+    reports: rp.data || [], first: fr.data?.completed ? fr.data : null, prog: pg.data || [] };
+  return C[id];
+}
+const kid = () => S.kids.find(k => k.id === S.cur);
+
+/* ── 화면 조각 ── */
+function header(){
+  const k = kid(), c = C[S.cur];
+  $('ttl').textContent = !k ? '에이블학원' : S.role === 'parent' ? `${k.name} 학부모님` : `${k.name}, 안녕!`;
+  $('sub').textContent = k ? [k.grade, ...(c?.cls || []).map(x => x.name.replace(/^(초|중|고)\d(수학|영어)_/, '$2 '))].filter(Boolean).join(' · ') : '';
+}
+const kidsBar = () => S.role === 'parent' && S.kids.length > 1
+  ? `<div class="kids" role="group" aria-label="자녀 선택">${S.kids.map(k => `<button data-kid="${k.id}" aria-pressed="${k.id === S.cur}">${esc(k.name)} <span class="mut" style="color:inherit;opacity:.75">${esc(k.grade || '')}</span></button>`).join('')}</div>` : '';
+
+function attCard(c){
+  const st = dayStart(), today = c.att.filter(a => new Date(a.at) >= st), last = today[0];
+  const big = !last ? '아직 등원 전' : last.kind;
+  const cl = !last ? '' : last.kind === '등원' ? 'in' : 'outp';
+  const recent = c.att.slice(0, 6);
+  return `<div class="card status"><div class="mut">오늘 등·하원</div>
+    <div class="row" style="margin-top:4px"><div class="big b">${big}</div>${last ? `<span class="pill ${cl}">${hm(last.at)}</span>` : ''}</div>
+    <div class="mut" style="margin-top:6px">${today.length ? today.slice().reverse().map(a => `${a.kind} ${hm(a.at)}`).join(' · ') : '등원·하원하면 문자로 바로 알려 드려요'}</div>
+    ${recent.length && !today.length ? `<div class="attl">${recent.slice(0,4).map(a => `<span>${md(ymd(new Date(a.at)))} ${a.kind} ${hm(a.at)}</span>`).join('')}</div>` : ''}</div>`;
+}
+const subjOf = c => ['m','e'].filter(k => c.cls.some(x => x.subject === SUBJ[k][0]) || c.lessons.some(l => l.subject === SUBJ[k][0]) || c.reports.some(r => r.subject === SUBJ[k][0]));
+const TRI = '<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 3 37 33H3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+function repCard(c){
+  const sj = subjOf(c).length ? subjOf(c) : ['m','e'];
+  const last = k => c.reports.find(r => r.subject === SUBJ[k][0]);
+  const any = sj.map(last).filter(Boolean).sort((a,b) => b.period_to.localeCompare(a.period_to))[0];
+  return `<div class="card rep"><div class="row"><div><div class="mut">2주 학습 보고서</div>
+    <div class="b" style="font-size:19px;margin-top:2px">${any ? `${md(any.period_from)} ~ ${md(any.period_to)}` : '첫 보고서를 준비하고 있어요'}</div></div><span class="tri">${TRI}</span></div>
+    <div class="sb">${sj.map(k => { const r = last(k); return `<button class="rtile ${k}" ${r ? `data-rv="r:${r.id}"` : 'disabled'} aria-label="${SUBJ[k][0]} 2주 학습 보고서 ${r ? '보기' : '준비 중'}">
+      <span class="em"><b>${k === 'm' ? '∑' : 'A'}</b></span><span class="tx"><b class="b">${SUBJ[k][0]}</b><small>${r ? '보고서 보기' : '준비 중'}</small></span><span class="ar">${r ? '→' : ''}</span></button>`; }).join('')}</div>
+    <button class="btn ${c.first ? 'f1' : ''}" ${c.first ? 'data-rv="first"' : 'disabled'} style="width:100%;margin-top:10px">${c.first ? 'Made 1st 보고서 보기' : 'Made 1st 보고서 · 준비 중'}</button></div>`;
+}
+function progCard(c, only){
+  const P = c.prog.filter(p => !only || p.subject === only);
+  if (!P.length) return `<div class="card"><h3>과정 진도율</h3><div class="empty">수업 기록에 단원이 입력되면 여기에 진도율이 보여요.</div></div>`;
+  const row = p => { const e = p.subject === '영어'; return `<div class="bk ${e ? 'e' : 'm'}"><div class="tt">${p.area ? `<span class="pill sj-e">${esc(p.area)}</span>` : ''}<b class="b">${esc(p.book_name)}</b><span class="pc b">${Math.round(p.pct || 0)}%</span></div>
+    <div class="bar"><i class="${e ? 'e' : ''}" style="width:${Math.min(100, p.pct || 0)}%"></i></div>
+    <div class="mt"><span>최종 진도 <b class="b" style="color:var(--ink)">${esc((p.last_unit || '').replace(/^.*·\s*/, ''))}</b></span><span>총 ${p.total_units}단원 중 <b class="b" style="color:var(--ink)">${p.done_units}단원</b> · ${mdK(p.last_date)} 수업 기준</span></div></div>`; };
+  const grp = k => { const L = P.filter(p => p.subject === k); return L.length ? `<div class="gh ${k === '영어' ? 'e' : 'm'}"><span class="dt ${k === '영어' ? 'e' : 'm'}"></span>${k}<span>${L.length}개 과정</span></div>${L.map(row).join('')}` : ''; };
+  return `<div class="card"><div class="row"><h3 style="margin:0">과정 진도율</h3><span class="pill gd">최근 수업 기준</span></div>
+    <div style="margin-top:4px">${only ? P.map(row).join('') : grp('수학') + grp('영어')}</div></div>`;
+}
+const unitsOf = l => (Array.isArray(l.progress) ? l.progress : []).map(u => (u['단원'] || '').replace(/^.*·\s*/, '')).filter(Boolean);
+function lessonTags(l){
+  const t = [];
+  if (l.homework_status) t.push('과제 ' + l.homework_status);
+  if (l.participation) t.push('수업 참여 ' + (pV(l.participation) ?? l.participation) + (pV(l.participation) != null ? '%' : ''));
+  if (l.vocab_correct != null) t.push(`어휘평가 ${l.vocab_correct}/50 (${l.vocab_correct * 2}점)${l.vocab_first ? ' · 1차 ' + l.vocab_first : ''}`);
+  return t;
+}
+function lessonView(c){
+  const L = c.lessons.filter(l => S.lf === '전체' || l.subject === S.lf);
+  const dates = [...new Set(L.map(l => l.lesson_date))];
+  return `<div class="sync"><i></i>노션 수업 기록에서 10분마다 자동으로 불러와요</div>
+  <div class="seg">${['전체','수학','영어'].map(k => `<button data-lf="${k}" aria-pressed="${S.lf === k}">${k === '수학' ? '<span class="dt m"></span>' : k === '영어' ? '<span class="dt e"></span>' : ''}${k}</button>`).join('')}</div>
+  ${dates.map(d => `<div class="day b">${md(d)}(${wk(d)})</div><div class="card">${L.filter(l => l.lesson_date === d).map(l => { const u = unitsOf(l); return `<div class="lr"><span class="sj ${KEY[l.subject] || 'c'} b">${esc(l.subject)}</span><div>
+    <div class="row" style="align-items:flex-start"><span>${u.length ? esc(u.length > 1 ? u[0] + ' ~ ' + u.at(-1) : u[0]) : esc(l.lesson_type || '수업')}${l.lesson_type && l.lesson_type !== '진도' && u.length ? ` <span class="mut">· ${esc(l.lesson_type)}</span>` : ''}</span>${l.attendance_status ? `<span class="pill ${attK(l.attendance_status) === 'ok' ? 'in' : 'late'}">${esc(l.attendance_status)}</span>` : ''}</div>
+    <div class="tg">${lessonTags(l).map(t => `<span class="pill">${esc(t)}</span>`).join('')}${l.eval_score != null ? `<span class="pill gd">평가 ${l.eval_score}점</span>` : ''}</div>
+    ${l.eval_feedback ? `<div class="mut" style="margin-top:5px">피드백 · ${esc(l.eval_feedback)}</div>` : ''}</div></div>`; }).join('')}</div>`).join('') || '<div class="card empty">아직 수업 기록이 없어요</div>'}`;
+}
+
+/* ── 홈 하단 고정 안내 ── */
+const BLOG = 'https://blog.naver.com/able_made';
+const homeExtra = () => `<a class="hpb" href="https://ablemade.github.io" target="_blank" rel="noopener"><img src="assets/hp_banner.jpg" alt="에이블학원 홈페이지 첫 화면"><span class="hpc"><span><small>ablemade.github.io</small><b class="b">에이블 홈페이지</b></span><i>홈페이지 바로가기 →</i></span></a>
+  <a class="bban" href="${BLOG}" target="_blank" rel="noopener"><span><small>에이블지기 이블이의</small><b class="b">에이블 블로그</b><em>학습 정보 · 입시 소식</em><i>블로그 바로가기 →</i></span><img src="assets/ablei_hanbok.png" alt=""></a>
+  <div class="card cta"><h3 style="margin:0 0 4px">상담 문의</h3><div class="mut">레벨테스트 · 수강 상담 언제든 연락 주세요</div>
+    <div class="tels"><a href="tel:0233947121"><span class="ic">${svg('phone')}</span><span><small>유선</small><b class="b">02-3394-7121</b></span></a><a href="tel:01098797121"><span class="ic m">${svg('mobile')}</span><span><small>휴대폰</small><b class="b">010-9879-7121</b></span></a></div>
+    <a class="way" href="https://naver.me/xm0ozfe1" target="_blank" rel="noopener">📍 오시는 길 보기 · 전농동 사거리 2층 →</a></div>`;
+
+const V = {};
+V.home = c => {
+  const k = kid();
+  if (S.role === 'student') return `<div class="ck ${attCard(c).includes('>등원<') ? 'outk' : ''}"><span class="pin b">${esc(k.attend_code || '----')}</span><span><b class="b">내 출결번호</b><small>학원 입구 태블릿에 이 번호를 눌러 주세요<br>등원·하원 모두 같은 번호예요</small></span></div>
+    <div style="height:12px"></div>${attCard(c)}${pushCard()}${repCard(c)}${progCard(c)}${homeExtra()}`;
+  return `${attCard(c)}${pushCard()}${repCard(c)}${progCard(c)}${homeExtra()}`;
+};
+V.lesson = lessonView;
+V.report = c => `${repCard(c)}
+  <div class="card"><h3>지난 2주 학습 보고서</h3><div class="rl">${c.reports.map(r => `<div><b class="b">${md(r.period_from)} ~ ${md(r.period_to)}</b><span style="margin-left:auto"><button class="btn sm ${KEY[r.subject]}" data-rv="r:${r.id}">${esc(r.subject)} 보기</button></span></div>`).join('') || '<div class="empty">공개된 보고서가 아직 없어요. 2주마다 선생님이 작성해 공개합니다.</div>'}</div></div>
+  ${progCard(c)}`;
+V.news = () => `<div class="card"><h3>학원 공지</h3><div class="empty">공지 기능은 곧 열려요. 지금은 블로그에서 학원 소식을 확인해 주세요.</div></div>${homeExtra()}`;
+
+/* ── 보고서 보기 ── */
+const rvHead = (t, sub, c = '') => `<div class="rh ${c}"><img src="assets/logo_gold.png" alt=""><div><b class="b">${t}</b><div class="mut" style="color:#c9cfea">${sub}</div></div><button id="rvClose">닫기</button></div>`;
+const rvFoot = `<div class="mascot" style="justify-content:center;margin:6px 0 10px"><img src="assets/ablei_s.png" alt=""><div class="mut">메이드북까페는 완성!<br><b class="b">에이블은 정성입니다.</b></div></div>`;
+function reportHtml(c, r){
+  const k = KEY[r.subject] || 'm', e = k === 'e';
+  const D = c.lessons.filter(l => l.subject === r.subject && l.lesson_date >= r.period_from && l.lesson_date <= r.period_to).sort((a,b) => a.lesson_date.localeCompare(b.lesson_date));
+  const A = D.filter(l => attK(l.attendance_status)), ab = A.filter(l => attK(l.attendance_status) === 'ab').length;
+  const lt = A.filter(l => attK(l.attendance_status) === 'lt').length, lv = A.filter(l => attK(l.attendance_status) === 'lv').length;
+  const H = D.map(l => hwV(l.homework_status)).filter(v => v !== null), hw = avg(H);
+  const pt = avg(D.map(l => pV(l.participation)).filter(v => v !== null));
+  const vc = avg(D.map(l => l.vocab_correct).filter(v => v !== null).map(v => v * 2));
+  const kp = [['출석', `총 ${A.length - ab}회`, [lt && '지각 ' + lt, lv && '조퇴 ' + lv, ab && '결석 ' + ab].filter(Boolean).join('·') || (A.length ? '모두 정시 출석' : '기록 없음')],
+    ['과제 수행', hw != null ? hw + '%' : '-', `${D.filter(l => l.homework_status === '100% 완료').length}/${D.length}회 완료`],
+    e ? ['어휘평가 평균', vc != null ? vc + '점' : '-', '50문항 · 100점 환산'] : ['수업 참여도', pt != null ? pt + '%' : '-', '2주 평균']];
+  // 교재별 진도 범위
+  const byBook = {};
+  D.forEach(l => (Array.isArray(l.progress) ? l.progress : []).forEach(u => { const b = u['교재'] || '교재'; (byBook[b] ||= []).push(u); }));
+  const prog = Object.entries(byBook).map(([b, U]) => { U.sort((x,y) => (x['순서'] ?? 0) - (y['순서'] ?? 0)); const f = (U[0]['단원'] || '').replace(/^.*·\s*/, ''), t = (U.at(-1)['단원'] || '').replace(/^.*·\s*/, '');
+    return `<div class="crs ${k}"><div class="bkn" style="font-size:13px;color:var(--mut)">${esc(b)}</div><div class="ur b">${esc(f)}${t && t !== f ? ` <span>~</span> ${esc(t)}` : ''}</div></div>`; }).join('');
+  const tests = D.filter(l => e ? l.vocab_correct != null : l.eval_score != null).map(l => `<div class="row"><span>${md(l.lesson_date)} ${e ? '어휘평가' : esc(l.lesson_type || '평가')}${l.eval_feedback && !e ? `<div class="mut">${esc(l.eval_feedback)}</div>` : ''}</span><b class="b">${e ? `${l.vocab_correct * 2}점` : `${l.eval_score}점`}</b></div>`).join('');
+  return rvHead(`${esc(r.subject)} · 2주 학습 보고서`, `${esc(kid().name)} · ${md(r.period_from)} ~ ${md(r.period_to)}`, k) + `<div class="rb">
+    <div class="card status ${e ? 'eng' : 'mth'}"><div class="mut">${esc(r.subject)} 2주 한눈에 보기</div><div class="kp kp2">${kp.map(([l,v,s]) => `<div><span>${esc(l)}</span><b class="b">${esc(v)}</b><small>${esc(s)}</small></div>`).join('')}</div>
+      ${D.length ? `<button class="dtg" id="dtg" aria-expanded="${S.dt}">${S.dt ? '▴ 자세한 내용 접기' : '▾ 눌러서 수업별 기록 보기'}</button>` : ''}</div>
+    ${S.dt ? `<div class="card dlog ${e ? 'e5' : ''}"><div class="row"><h3 style="margin:0">수업별 기록</h3><span class="pill gd">노션 ${esc(r.subject)} 수업 기록</span></div>
+      <div class="dh"><span>날짜</span><span>출결</span><span>과제 수행</span><span>수업 참여</span>${e ? '<span>어휘</span>' : ''}</div>
+      ${D.map(l => `<div class="dr"><span class="dd b">${md(l.lesson_date)}<small>${wk(l.lesson_date)}</small>${l.lesson_type && l.lesson_type !== '진도' ? `<i class="lt">${esc(l.lesson_type)}</i>` : ''}</span>
+        <span>${l.attendance_status ? `<i class="ch a-${attK(l.attendance_status)}">${esc(l.attendance_status)}</i>` : '-'}</span>
+        <span>${l.homework_status ? `<i class="ch h-${l.homework_status === '100% 완료' ? 'ok' : l.homework_status === '미수행' ? 'no' : 'pt'}">${l.homework_status === '100% 완료' ? '완료' : l.homework_status === '부분 미완료' ? '부분 완료' : '미수행'}</i>` : '-'}</span>
+        <span>${pV(l.participation) != null ? `<i class="ch p-${pV(l.participation) >= 90 ? 'ok' : pV(l.participation) < 60 ? 'no' : 'pt'}">${pV(l.participation)}%</i>` : '-'}</span>
+        ${e ? `<span class="b wd2">${l.vocab_correct != null ? l.vocab_correct * 2 + '<small>점</small>' : '-'}</span>` : ''}</div>`).join('')}</div>` : ''}
+    ${prog ? `<div class="card"><h3>수업 진도</h3>${prog}</div>` : ''}
+    ${progCard(c, r.subject)}
+    ${tests ? `<div class="card list"><h3>${e ? '평가 · 어휘평가' : '평가'}</h3>${tests}</div>` : ''}
+    <div class="card"><h3>강사 종합의견 (2주)</h3>
+      <div class="op"><b class="b">학습 포인트</b><p>${esc(r.learning_point || '-').replace(/\n/g, '<br>')}</p></div>
+      <div class="op"><b class="b">학습 포커스</b><p>${esc(r.learning_focus || '-').replace(/\n/g, '<br>')}</p></div></div>${rvFoot}</div>`;
+}
+function firstHtml(c){
+  const x = c.first.content || {}, nl = s => esc(s || '').replace(/\n/g, '<br>');
+  const subj = [['국어','k'],['영어','e'],['수학','m'],['과학탐구','o'],['사회탐구','o'],['한국사','o']].filter(([n]) => x[n]);
+  const grades = Object.entries(x).filter(([kk, v]) => /^등급_|성적/.test(kk) && v);
+  return rvHead('Made 1st Report', `${esc(kid().name)}${x['학교학년'] ? ' · ' + esc(x['학교학년']) : ''} · 작성일 ${md(x['작성일'] || '')}${x['작성자'] ? ' · ' + esc(x['작성자']) : ''}`) + `<div class="rb">
+    ${x['에이블_수업시간'] || x['메이드북까페_이용시간'] ? `<div class="card f1"><h3 class="h3c">이용 시간</h3><div class="use">
+      <div class="ua"><small>에이블 학원 수업</small><span style="font-size:13px;line-height:1.5">${nl(x['에이블_수업시간'])}</span></div>
+      <div class="um"><small>메이드북까페 이용</small><span style="font-size:13px;line-height:1.5">${nl(x['메이드북까페_이용시간'])}</span></div></div></div>` : ''}
+    ${subj.length ? `<div class="card f1"><h3 class="h3c">관찰 과목 · 주요 내용 및 전략</h3>${subj.map(([n, k]) => `<div class="sbx s-${k}"><b class="b">${n.replace('탐구', '')}</b><span>${nl(x[n])}</span></div>`).join('')}</div>` : ''}
+    ${x['개선_지도'] ? `<div class="card f1"><h3 class="h3c">개선 지도 내용</h3><div class="plan"><span class="pi">✓</span><p>${nl(x['개선_지도'])}</p></div></div>` : ''}
+    ${grades.length ? `<div class="card f1"><h3 class="h3c">내신 등급${x['등급체계'] ? ` <span class="mut">· ${esc(x['등급체계'])}</span>` : ''}</h3>${grades.map(([kk, v]) => `<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>${esc(kk.replace(/^등급_/, ''))}</span><b class="b">${esc(v)}</b></div>`).join('')}</div>` : ''}
+    ${rvFoot}</div>`;
+}
+function renderRV(){
+  const el = $('rv'), c = C[S.cur]; let h = '';
+  if (c && S.rv === 'first' && c.first) h = firstHtml(c);
+  else if (c && S.rv?.startsWith('r:')) { const r = c.reports.find(x => x.id === S.rv.slice(2)); if (r) h = reportHtml(c, r); }
+  el.innerHTML = h; el.hidden = !h;
+}
+
+/* ── 전체 그리기 ── */
+async function render(){
+  renderLogin();
+  const app = S.view === 'app';
+  document.querySelector('.top').hidden = !app; $('nav').hidden = !app; $('body').hidden = !app;
+  if (!app) { $('rv').hidden = true; return; }
+  if (!S.kids.length) { header(); $('nav').innerHTML = ''; $('body').innerHTML = `<div class="card">연결된 학생이 없어요. 학원(02-3394-7121)에 문의해 주세요.</div>`; return; }
+  const id = S.cur;
+  if (!C[id]?.ready) { $('body').innerHTML = '<div class="loading">불러오는 중…</div>'; await load(id); if (S.cur !== id) return; }
+  header();
+  $('nav').innerHTML = TABS[S.role].map(([t, l, ic]) => `<button data-tab="${t}" aria-current="${S.tab === t}">${svg(ic)}${l}</button>`).join('');
+  $('body').innerHTML = kidsBar() + V[S.tab](C[id]);
+  renderRV();
+}
+
+/* ── 이벤트 ── */
+document.addEventListener('submit', e => { e.preventDefault();
+  if (S.step === 'phone') { S.phone = $('ph').value; sendOtp(); } else verifyOtp(normPh($('otp').value)); });
+document.addEventListener('input', e => { if (e.target.id === 'otp' && normPh(e.target.value).length === 6 && !S.busy) verifyOtp(normPh(e.target.value)); });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const keep = () => { const y = $('body').scrollTop; render().then(() => $('body').scrollTop = y); };
+  if (b.id === 'reSend') sendOtp();
+  else if (b.id === 'chPh') { S.step = 'phone'; S.msg = ''; renderLogin(); }
+  else if (b.id === 'pushOn') enablePush();
+  else if (b.id === 'pushOff') { await disablePush(); toast('이 휴대폰의 앱 알림을 껐어요.'); keep(); }
+  else if (b.id === 'pushTest') { const { error } = await sb.rpc('test_my_push', { p_student: S.cur }); toast(error ? '시험 알림을 보내지 못했어요.' : '시험 알림을 보냈어요. 몇 초 안에 도착해요.'); }
+  else if (b.id === 'logout') { await disablePush(); await sb.auth.signOut(); for (const k in C) delete C[k]; S = { ...S, view: 'login', step: 'phone', msg: '', rv: null, kids: [], cur: null }; render(); }
+  else if (b.dataset.tab) { S.tab = b.dataset.tab; S.rv = null; await render(); $('body').scrollTop = 0; }
+  else if (b.dataset.kid) { S.cur = b.dataset.kid; S.rv = null; render(); }
+  else if (b.dataset.lf) { S.lf = b.dataset.lf; keep(); }
+  else if (b.dataset.rv) { S.rv = b.dataset.rv; S.dt = false; renderRV(); $('rv').querySelector('.rb')?.scrollTo(0, 0); }
+  else if (b.id === 'rvClose') { S.rv = null; renderRV(); }
+  else if (b.id === 'dtg') { S.dt = !S.dt; const y = $('rv').querySelector('.rb')?.scrollTop; renderRV(); const rb = $('rv').querySelector('.rb'); if (rb) rb.scrollTop = y; }
+});
+// 다시 열었을 때 최신 출결 반영
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.view === 'app' && S.cur) { delete C[S.cur]; render(); } });
+
+/* ── 시작 ── */
+(async () => {
+  const { data } = await sb.auth.getSession();
+  if (data.session) await enter(false); else { S.view = 'login'; render(); }
+})();
+}
+</script>
+</body>
+</html>

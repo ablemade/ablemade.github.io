@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에이블학원 출결</title>
+<style>
+@font-face{font-family:GS;src:url(assets/GmarketSansMedium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:GS;src:url(assets/GmarketSansBold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--navy:#1d2b5e;--navy2:#2c3c7d;--gold:#c9a24a;--gold2:#e8d39c;--bg:#f6f4ee;--ink:#141a33;--mut:#6b7190;--line:#e3dfd2}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:500 16px/1.5 GS,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;word-break:keep-all}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));border-bottom:6px solid var(--gold);color:#fff;padding:28px 6vw 24px;display:flex;align-items:center;gap:14px}
+header img{width:52px}
+header b{display:block;font-size:20px;color:var(--gold2)}
+header small{color:#d7dcf2;font-size:14px}
+main{display:grid;place-content:center;gap:16px;padding:32px 6vw;width:min(100%,520px);margin:0 auto}
+a{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 22px;min-height:88px}
+a:hover,a:focus-visible{border-color:var(--navy);outline:none}
+/* 원본 에이블 로고 모양을 그대로 쓰고 색만 화면별로 다르게 */
+a .ic{--c:#1d2b5e;--t:#e6eaf8;flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--t);border:1.5px solid color-mix(in srgb,var(--c) 28%,transparent)}
+a .ic i{width:40px;height:40px;background:var(--c);-webkit-mask:url(assets/logo_gold.png) center/contain no-repeat;mask:url(assets/logo_gold.png) center/contain no-repeat}
+a.fam .ic{--c:#b3141d;--t:#fce6e7}
+a.adm .ic{--c:#b8902f;--t:#f8efd6}
+a b{display:block;font-size:19px}
+a span{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:16px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo_gold.png" alt="">
+  <div><b>에이블학원 × 메이드북까페</b><small>출결 관리</small></div>
+</header>
+<main>
+  <a class="fam" href="app.html"><span class="ic"><i></i></span><div><b>학부모 · 학생 앱</b><span>출결 · 수업 기록 · 2주 학습 보고서</span></div></a>
+  <a href="kiosk.html"><span class="ic"><i></i></span><div><b>출결 키오스크</b><span>학원 입구 탭 · 출결번호 4자리 입력</span></div></a>
+  <a class="adm" href="admin.html"><span class="ic"><i></i></span><div><b>관리자 화면</b><span>학생 현황 · 문자 문구 · 발송 기록</span></div></a>
+</main>
+<footer><b>에이블</b>은 <b>정성</b>입니다.</footer>
+</body>
+</html>
