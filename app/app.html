@@ -264,6 +264,8 @@ body{background:light-dark(#e9ecf5,#070a17)}
 .attl span{font-size:12px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:4px 10px;color:#fff}
 .u2{font-size:13px;margin-top:4px;color:var(--ink)}
 .u2 small{color:var(--mut)}
+.pvbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fbf4e2;color:#7a5a12;border:1px dashed #c9a24a;border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:13px}
+.pvbar span{margin-left:auto;font-size:12px;opacity:.8}
 .rv .rh button{white-space:nowrap;flex:none}
 .rv .rh>div{min-width:0}
 </style>
@@ -424,9 +426,18 @@ async function enter(first){
   const { data, error } = await sb.rpc('claim_account');
   if (error) { await sb.auth.signOut(); S.view = 'login'; S.step = 'phone'; S.msg = friendly(error.message); return render(); }
   const r = Array.isArray(data) ? data[0] : data;
+  const pv = new URLSearchParams(location.search).get('preview');
+  // 관리자·선생님: ?preview=학생ID 로 그 학생의 학부모 화면을 미리 봄
+  if (r && ['admin', 'teacher'].includes(r.role) && pv) {
+    const { data: k } = await sb.from('students').select('id,name,grade,school,attend_code').eq('id', pv).maybeSingle();
+    S.preview = true; S.role = 'parent'; S.name = k ? `${k.name} 학부모님` : '';
+    S.kids = k ? [k] : []; S.cur = k?.id || null; S.view = 'app'; S.tab = 'home'; S.push = 'unsupported';
+    document.title = `미리보기 · ${k?.name || ''} 학부모 화면`;
+    return render();
+  }
   if (!r || !['parent','student'].includes(r.role)) {
-    await sb.auth.signOut(); S.view = 'login'; S.step = 'phone';
-    S.msg = '이 앱은 학부모님·학생용입니다. 선생님은 관리자 화면을 이용해 주세요.'; return render();
+    // 관리자·키오스크 로그인은 같은 브라우저의 다른 화면에서도 쓰므로 로그아웃하지 않음
+    S.view = 'staff'; return render();
   }
   S.role = r.role; S.name = r.name;
   const { data: kids } = await sb.from('students').select('id,name,grade,school,attend_code').eq('active', true).order('grade', { ascending: false });
@@ -593,6 +604,13 @@ function renderRV(){
 /* ── 전체 그리기 ── */
 async function render(){
   renderLogin();
+  if (S.view === 'staff') {
+    document.querySelector('.top').style.display = 'none'; $('nav').hidden = true; $('body').hidden = false;
+    $('body').innerHTML = `<div class="card" style="margin-top:40px;text-align:center"><img src="assets/logo_gold.png" alt="" style="width:56px"><h3>관리자 계정으로 로그인되어 있어요</h3>
+      <div class="mut">이 화면은 학부모님·학생용입니다. 학생별 학부모 화면은 관리자 화면의 「학부모 화면으로 보기」로 확인해 주세요.</div>
+      <a class="btn" href="admin.html" style="display:block;margin-top:14px;text-decoration:none">관리자 화면으로 가기</a></div>`;
+    return;
+  }
   const app = S.view === 'app';
   document.querySelector('.top').hidden = !app; $('nav').hidden = !app; $('body').hidden = !app;
   if (!app) { $('rv').hidden = true; return; }
@@ -601,7 +619,8 @@ async function render(){
   if (!C[id]?.ready) { $('body').innerHTML = '<div class="loading">불러오는 중…</div>'; await load(id); if (S.cur !== id) return; }
   header();
   $('nav').innerHTML = TABS[S.role].map(([t, l, ic]) => `<button data-tab="${t}" aria-current="${S.tab === t}">${svg(ic)}${l}</button>`).join('');
-  $('body').innerHTML = kidsBar() + V[S.tab](C[id]);
+  $('body').innerHTML = (S.preview ? `<div class="pvbar">👀 학부모 화면 미리보기 · <b>${esc(kid()?.name || '')}</b><span>학부모님께 이렇게 보입니다</span></div>` : '') + kidsBar() + V[S.tab](C[id]);
+  if (S.preview) $('logout').hidden = true;
   renderRV();
 }
 
