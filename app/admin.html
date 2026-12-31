@@ -373,7 +373,7 @@ function csPrint() {
 }
 
 /* ── 단체 문자 보내기 ── */
-const BC = { sel: new Set(), to: 'g', g2: true, stu: false, title: '', body: '', ad: false, img: null, imgType: null, imgUrl: null, q: '', presets: [], adt: null, camps: null };
+const BC = { sel: new Set(), to: 'g', push: true, g2: true, stu: false, title: '', body: '', ad: false, img: null, imgType: null, imgUrl: null, q: '', presets: [], adt: null, camps: null };
 const bcBytes = t => [...t].reduce((n, c) => n + (c.charCodeAt(0) > 127 ? 2 : 1), 0);
 function bcTargets() {
   const L = D.students.filter(s => BC.sel.has(s.id)), m = new Map();
@@ -398,7 +398,7 @@ async function bcLoad() {
   const [p, a, c] = await Promise.all([
     sb.from('sms_presets').select('*').order('created_at'),
     BC.adt ? null : sb.rpc('get_ad_texts'),
-    sb.from('sms_campaigns').select('id, created_at, title, body, is_ad, image_type, total, status').order('created_at', { ascending: false }).limit(10),
+    sb.from('sms_campaigns').select('id, created_at, title, body, is_ad, image_type, total, status, push, push_sent, push_failed').order('created_at', { ascending: false }).limit(10),
   ]);
   BC.presets = p.data || [];
   if (a) BC.adt = (a.data || [])[0] || null;
@@ -431,11 +431,12 @@ async function bcView(reload = true) {
    </section>
    <section class="panel"><h3>문자 내용</h3>
     <div style="display:flex;gap:6px"><select id="bcp" aria-label="저장된 문구" style="flex:1;min-width:0"><option value="">저장된 문구 불러오기</option>${BC.presets.map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select><button class="ghost" id="bcsave" style="white-space:nowrap;flex:none">현재 문구 저장</button></div>
-    <input type="text" id="bct" placeholder="제목 (발송 기록용 · 예: 1월 수강료 안내)" value="${esc(BC.title)}" style="margin-top:8px">
+    <input type="text" id="bct" placeholder="제목 (앱 알림 제목 · 발송 기록용 · 예: 1월 수강료 안내)" value="${esc(BC.title)}" style="margin-top:8px">
     <textarea id="bcb" placeholder="[에이블학원] {학생} 학부모님, …" style="margin-top:8px">${esc(BC.body)}</textarea>
     <div class="cnt"><span>{학생} → 학생 이름이 자동으로 들어갑니다</span><span id="bcby">${BC.img ? '사진 문자(MMS)' : by > 90 ? `장문 · ${by}바이트` : `단문 · ${by}/90바이트`}</span></div>
-    <div class="opt"><label><input type="checkbox" id="bcad" ${BC.ad ? 'checked' : ''}> 광고 문자 (모집·할인·이벤트)</label>
+    <div class="opt"><label><input type="checkbox" id="bcpush" ${BC.push ? 'checked' : ''}> 📱 앱 푸시도 함께 보내기</label><label><input type="checkbox" id="bcad" ${BC.ad ? 'checked' : ''}> 광고 문자 (모집·할인·이벤트)</label>
      <label class="ghost" style="padding:6px 12px;min-height:36px;cursor:pointer">🖼 이미지 첨부<input type="file" id="bcimg" accept="image/*" hidden></label></div>
+    ${BC.push ? `<div class="hint2" style="margin-top:6px">앱을 설치하고 알림을 켠 학부모·학생에게 문자와 같은 내용이 앱 알림으로도 갑니다.${BC.img ? ' 사진은 문자로만 갑니다.' : ''}${BC.ad ? ' 광고는 광고 수신에 동의한 분께만 앱 알림이 갑니다.' : ''}</div>` : ''}
     ${BC.ad ? `<div class="adw">맨 앞에 「${esc(BC.adt?.prefix || '(광고)')}」, 맨 끝에 「${esc(BC.adt?.suffix || '')}」가 자동으로 붙습니다. 광고 문자는 밤 9시~아침 8시에는 보낼 수 없습니다.</div>` : ''}
     ${BC.img ? `<div class="imgb"><img src="${BC.imgUrl}" alt="첨부 이미지"><div style="font-size:12px;color:var(--mut)">자동으로 줄였습니다 · ${Math.round(BC.img.length * .75 / 1024)}KB<br><button class="ghost" id="bcimgx" style="margin-top:6px;min-height:32px;padding:4px 10px">이미지 빼기</button></div></div>` : ''}
     <div class="ql" style="margin-top:12px">미리보기${first ? ` · ${esc(first.names)} ${first.who}` : ''}</div>
@@ -445,7 +446,7 @@ async function bcView(reload = true) {
   </div>
   <section class="panel" style="margin-top:16px"><div style="display:flex;align-items:center"><h3 style="margin:0">보낸 단체 문자</h3><button class="ghost" id="bcref" style="margin-left:auto">새로고침</button></div>
    <div class="cmp">${(BC.camps || []).map(c => `<div class="it"><b>${esc(c.title || c.body.slice(0, 24))}</b> <span style="color:var(--mut)">${new Date(c.created_at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })}${c.is_ad ? ' · 광고' : ''}${c.image_type ? ' · 사진' : ''}</span>
-     <div class="st"><span>총 ${c.total}건</span><span class="ok2">보냄 ${c.sent}</span>${c.wait ? `<span>대기 ${c.wait} · 1분에 20건씩 보내는 중</span>` : ''}${c.fail.length ? `<span class="ng">실패 ${c.fail.length}</span>` : ''}</div>
+     <div class="st"><span>총 ${c.total}건</span><span class="ok2">보냄 ${c.sent}</span>${c.push ? `<span>📱 앱 알림 ${c.push_sent ?? '보내는 중'}${c.push_sent != null ? '대' : ''}${c.push_failed ? ` (실패 ${c.push_failed})` : ''}</span>` : ''}${c.wait ? `<span>대기 ${c.wait} · 1분에 20건씩 보내는 중</span>` : ''}${c.fail.length ? `<span class="ng">실패 ${c.fail.length}</span>` : ''}</div>
      ${c.fail.length ? `<details style="margin-top:4px"><summary style="font-size:12px;color:#b3141d;cursor:pointer">실패 목록</summary>${c.fail.map(f => `<div style="font-size:12px;color:var(--mut)">${esc(f.student_names)} ${esc(f.phone.replace(/^(\d{3})\d+(\d{4})$/, '$1-****-$2'))} · ${esc(f.error || '')}</div>`).join('')}</details>` : ''}</div>`).join('') || '<p class="empty">아직 보낸 단체 문자가 없습니다</p>'}</div>
   </section>`;
   clearTimeout(BC.timer);
@@ -467,7 +468,7 @@ function bcConfirm() {
   const T = bcTargets(), first = T.phones[0];
   const d = document.createElement('div'); d.className = 'dlg';
   d.innerHTML = `<div><h3>${T.phones.length}명에게 보낼까요?</h3>
-    <div style="font-size:14px;color:var(--mut)">학생 ${T.students.length}명 선택 · <b>${({ g: '학부모만', s: '학생만', a: '학부모 + 학생' })[BC.to]}</b>${BC.to !== 's' ? ` · 보호자 ${T.phones.filter(p => p.who === '보호자').length}명` : ''}${BC.to !== 'g' ? ` · 학생 ${T.phones.filter(p => p.who === '학생').length}명` : ''}${BC.ad ? ' · <b style="color:#b8902f">광고 문자</b>' : ''}${BC.img ? ' · 사진 첨부' : ''}</div>
+    <div style="font-size:14px;color:var(--mut)">학생 ${T.students.length}명 선택 · <b>${({ g: '학부모만', s: '학생만', a: '학부모 + 학생' })[BC.to]}</b>${BC.to !== 's' ? ` · 보호자 ${T.phones.filter(p => p.who === '보호자').length}명` : ''}${BC.to !== 'g' ? ` · 학생 ${T.phones.filter(p => p.who === '학생').length}명` : ''}${BC.ad ? ' · <b style="color:#b8902f">광고 문자</b>' : ''}${BC.img ? ' · 사진 첨부' : ''}${BC.push ? ' · 📱 앱 푸시 함께' : ''}</div>
     <div class="bubble">${BC.img ? `<img src="${BC.imgUrl}" alt="">` : ''}${esc(bcText(first?.names))}</div>
     <div style="font-size:12px;color:var(--mut);margin-top:8px">1분에 20건씩 천천히 보냅니다 (약 ${Math.max(1, Math.ceil(T.phones.length / 20))}분). 그동안 대표폰이 켜져 있어야 합니다.</div>
     <div class="row2"><button class="ghost" id="dlgno">취소</button><button class="sbtn" id="dlgok">보내기</button></div></div>`;
@@ -475,7 +476,7 @@ function bcConfirm() {
   d.querySelector('#dlgno').onclick = () => d.remove();
   d.querySelector('#dlgok').onclick = async e => {
     e.target.disabled = true; e.target.textContent = '보내는 중…';
-    const { data, error } = await sb.rpc('queue_broadcast', { p_students: [...BC.sel], p_guardian2: BC.g2, p_students_too: BC.to !== 'g', p_guardians: BC.to !== 's', p_title: BC.title || null, p_body: BC.body, p_is_ad: BC.ad, p_image_b64: BC.img, p_image_type: BC.imgType });
+    const { data, error } = await sb.rpc('queue_broadcast', { p_students: [...BC.sel], p_guardian2: BC.g2, p_students_too: BC.to !== 'g', p_guardians: BC.to !== 's', p_push: BC.push, p_title: BC.title || null, p_body: BC.body, p_is_ad: BC.ad, p_image_b64: BC.img, p_image_type: BC.imgType });
     d.remove();
     if (error) return alert(error.message);
     const r = (data || [])[0];
@@ -500,6 +501,7 @@ document.addEventListener('change', async e => {
   if (t.dataset.bcs) { t.checked ? BC.sel.add(t.dataset.bcs) : BC.sel.delete(t.dataset.bcs); bcRedraw(); }
   else if (t.id === 'bcg2') { BC.g2 = t.checked; bcRedraw(); }
   else if (t.id === 'bcad') { BC.ad = t.checked; bcRedraw(); }
+  else if (t.id === 'bcpush') { BC.push = t.checked; bcRedraw(); }
   else if (t.id === 'bcp' && t.value) { const p = BC.presets.find(x => x.id === t.value); if (p) { BC.body = p.body; BC.title = p.title; BC.ad = p.is_ad; } bcRedraw(); }
   else if (t.id === 'bcimg' && t.files[0]) { try { await bcImage(t.files[0]); } catch { alert('이미지를 읽지 못했습니다.'); } bcRedraw(); }
 });
