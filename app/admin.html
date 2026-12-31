@@ -170,6 +170,9 @@ td small{display:block;color:var(--mut);font-size:11px}
 .sl .g{margin-left:auto;font-size:12px;color:var(--mut)}
 .sum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:light-dark(#f4f6fd,#1c2342);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
 .sum b{font-size:18px;color:light-dark(var(--navy),var(--gold))}
+.exb{margin-top:12px;border:1px dashed light-dark(#c9a24a,#6b5a2c);border-radius:14px;padding:10px 12px;background:light-dark(#fffaf0,#1d1a12)}
+.exh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px}.exh span{font-size:12px;color:var(--mut)}
+.exb textarea{min-height:0;height:auto;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);resize:vertical}
 .tow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .tow .ql{margin:0}
 .seg{display:inline-flex;background:light-dark(#eef0f6,#1c2340);border-radius:99px;padding:3px}
@@ -373,13 +376,31 @@ function csPrint() {
 }
 
 /* ── 단체 문자 보내기 ── */
-const BC = { sel: new Set(), to: 'g', push: true, g2: true, stu: false, title: '', body: '', ad: false, img: null, imgType: null, imgUrl: null, q: '', presets: [], adt: null, camps: null };
+const BC = { sel: new Set(), to: 'g', push: true, extra: '', g2: true, stu: false, title: '', body: '', ad: false, img: null, imgType: null, imgUrl: null, q: '', presets: [], adt: null, camps: null };
 const bcBytes = t => [...t].reduce((n, c) => n + (c.charCodeAt(0) > 127 ? 2 : 1), 0);
+function bcExtra() {
+  const ok = [], bad = [];
+  BC.extra.split(/[\n,;]+/).map(l => l.trim()).filter(Boolean).forEach(l => {
+    const m = l.match(/0\s*1[\d\s-]{8,13}/); const ph = m ? m[0].replace(/\D/g, '') : '';
+    if (/^01\d{8,9}$/.test(ph)) ok.push({ phone: ph, name: l.replace(m[0], '').replace(/[()·:/-]/g, ' ').trim() }); else bad.push(l);
+  });
+  return { ok, bad };
+}
+function bcExStat() {
+  const { ok, bad } = bcExtra();
+  if (!ok.length && !bad.length) return '명부에 없는 번호로 보낼 때만 적어 주세요.';
+  return `입력 번호 <b>${ok.length}</b>개${ok.some(x => !x.name) && BC.body.includes('{학생}') ? ' · <span style="color:#b8902f">이름이 없는 번호는 {학생} 자리가 비어서 갑니다</span>' : ''}${bad.length ? ` · <span class="ng">번호를 알아볼 수 없는 줄 ${bad.length}개: ${esc(bad.slice(0, 3).join(', '))}</span>` : ''}`;
+}
+function bcSum(T) {
+  const ex = T.phones.filter(p => p.who === '상담').length;
+  return `학생 <b>${T.students.length}</b>명${ex ? ` + 상담 <b>${ex}</b>명` : ''} → 받는 번호 <b>${T.phones.length}</b>개<span style="color:var(--mut);font-size:12px">겹치는 번호는 한 번만 보냅니다</span>`;
+}
 function bcTargets() {
   const L = D.students.filter(s => BC.sel.has(s.id)), m = new Map();
-  const add = (ph, name, who) => { if (!ph) return; const x = m.get(ph) || { who, names: new Set() }; x.names.add(name); m.set(ph, x); };
+  const add = (ph, name, who) => { if (!ph) return; const x = m.get(ph) || { who, names: new Set() }; if (name) x.names.add(name); m.set(ph, x); };
   BC.stu = BC.to !== 'g'; const gOn = BC.to !== 's';
   L.forEach(s => { if (gOn) add(s.guardian_phone, s.name, '보호자'); if (gOn && BC.g2) add(s.guardian_phone2, s.name, '보호자'); if (BC.stu) add(s.student_phone, s.name, '학생'); });
+  bcExtra().ok.forEach(x => add(x.phone, x.name, '상담'));
   return { students: L, phones: [...m.entries()].map(([ph, x]) => ({ ph, who: x.who, names: [...x.names].join('·') })) };
 }
 function bcText(names) {
@@ -427,7 +448,10 @@ async function bcView(reload = true) {
     <div class="sl">${L.map(s => `<label><input type="checkbox" data-bcs="${s.id}" ${BC.sel.has(s.id) ? 'checked' : ''}>${esc(s.name)}<span class="g">${esc(s.grade || '')}${BC.to !== 's' && !s.guardian_phone && !s.guardian_phone2 ? ' · 보호자 번호 없음' : ''}${BC.to !== 'g' && !s.student_phone ? ' · 학생 번호 없음' : ''}</span></label>`).join('') || '<p class="empty" style="padding:10px">검색 결과가 없습니다</p>'}</div>
     <div class="tow"><span class="ql">받는 사람</span><div class="seg">${[['g', '학부모만'], ['s', '학생만'], ['a', '학부모 + 학생']].map(([k, t]) => `<button data-bcto="${k}" aria-pressed="${BC.to === k}">${t}</button>`).join('')}</div>
       ${BC.to !== 's' ? `<label class="g2"><input type="checkbox" id="bcg2" ${BC.g2 ? 'checked' : ''}> 보호자2에게도</label>` : ''}</div>
-    <div class="sum">학생 <b>${T.students.length}</b>명 → 받는 번호 <b>${T.phones.length}</b>개<span style="color:var(--mut);font-size:12px">형제 학부모 번호는 한 번만 보냅니다</span></div>
+    <div class="exb"><div class="exh"><b>📝 신규 상담 번호 직접 입력</b><span>등록 전 학부모님 · 문자만 발송 (앱 푸시 없음)</span></div>
+      <textarea id="bcx" rows="3" placeholder="한 줄에 한 명씩 · 번호 뒤에 학생 이름을 쓰면 {학생}에 들어갑니다&#10;예) 010-1234-5678 김에이&#10;    01098765432 박블리">${esc(BC.extra)}</textarea>
+      <div class="hint2" id="bcxs">${bcExStat()}</div></div>
+    <div class="sum" id="bcsum">${bcSum(T)}</div>
    </section>
    <section class="panel"><h3>문자 내용</h3>
     <div style="display:flex;gap:6px"><select id="bcp" aria-label="저장된 문구" style="flex:1;min-width:0"><option value="">저장된 문구 불러오기</option>${BC.presets.map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select><button class="ghost" id="bcsave" style="white-space:nowrap;flex:none">현재 문구 저장</button></div>
@@ -468,7 +492,13 @@ function bcConfirm() {
   const T = bcTargets(), first = T.phones[0];
   const d = document.createElement('div'); d.className = 'dlg';
   d.innerHTML = `<div><h3>${T.phones.length}명에게 보낼까요?</h3>
-    <div style="font-size:14px;color:var(--mut)">학생 ${T.students.length}명 선택 · <b>${({ g: '학부모만', s: '학생만', a: '학부모 + 학생' })[BC.to]}</b>${BC.to !== 's' ? ` · 보호자 ${T.phones.filter(p => p.who === '보호자').length}명` : ''}${BC.to !== 'g' ? ` · 학생 ${T.phones.filter(p => p.who === '학생').length}명` : ''}${BC.ad ? ' · <b style="color:#b8902f">광고 문자</b>' : ''}${BC.img ? ' · 사진 첨부' : ''}${BC.push ? ' · 📱 앱 푸시 함께' : ''}</div>
+    <div style="font-size:14px;color:var(--mut)">${[
+      T.students.length ? `학생 ${T.students.length}명 선택 · <b>${({ g: '학부모만', s: '학생만', a: '학부모 + 학생' })[BC.to]}</b>` : '',
+      T.students.length && BC.to !== 's' ? `보호자 ${T.phones.filter(p => p.who === '보호자').length}명` : '',
+      T.students.length && BC.to !== 'g' ? `학생 ${T.phones.filter(p => p.who === '학생').length}명` : '',
+      T.phones.some(p => p.who === '상담') ? `신규 상담 ${T.phones.filter(p => p.who === '상담').length}명(문자만)` : '',
+      BC.ad ? '<b style="color:#b8902f">광고 문자</b>' : '', BC.img ? '사진 첨부' : '',
+      BC.push && T.students.length ? '📱 앱 푸시 함께' : ''].filter(Boolean).join(' · ')}</div>
     <div class="bubble">${BC.img ? `<img src="${BC.imgUrl}" alt="">` : ''}${esc(bcText(first?.names))}</div>
     <div style="font-size:12px;color:var(--mut);margin-top:8px">1분에 20건씩 천천히 보냅니다 (약 ${Math.max(1, Math.ceil(T.phones.length / 20))}분). 그동안 대표폰이 켜져 있어야 합니다.</div>
     <div class="row2"><button class="ghost" id="dlgno">취소</button><button class="sbtn" id="dlgok">보내기</button></div></div>`;
@@ -476,7 +506,7 @@ function bcConfirm() {
   d.querySelector('#dlgno').onclick = () => d.remove();
   d.querySelector('#dlgok').onclick = async e => {
     e.target.disabled = true; e.target.textContent = '보내는 중…';
-    const { data, error } = await sb.rpc('queue_broadcast', { p_students: [...BC.sel], p_guardian2: BC.g2, p_students_too: BC.to !== 'g', p_guardians: BC.to !== 's', p_push: BC.push, p_title: BC.title || null, p_body: BC.body, p_is_ad: BC.ad, p_image_b64: BC.img, p_image_type: BC.imgType });
+    const { data, error } = await sb.rpc('queue_broadcast', { p_students: [...BC.sel], p_guardian2: BC.g2, p_students_too: BC.to !== 'g', p_guardians: BC.to !== 's', p_push: BC.push, p_extra: bcExtra().ok, p_title: BC.title || null, p_body: BC.body, p_is_ad: BC.ad, p_image_b64: BC.img, p_image_type: BC.imgType });
     d.remove();
     if (error) return alert(error.message);
     const r = (data || [])[0];
@@ -488,11 +518,14 @@ function toastBc(m) { const t = document.createElement('div'); t.textContent = m
 document.addEventListener('input', e => {
   if (S.tab !== 'bc') return;
   const id = e.target.id;
-  if (id === 'bcb' || id === 'bct') { BC[id === 'bcb' ? 'body' : 'title'] = e.target.value;
+  if (id === 'bcb' || id === 'bct') { BC[id === 'bcb' ? 'body' : 'title'] = e.target.value; const xs = $('#bcxs'); if (xs) xs.innerHTML = bcExStat();
     const T = bcTargets(), f = T.phones[0], by = bcBytes(bcText(f?.names));
     const pv = $('#bcpv'); if (pv) pv.innerHTML = (BC.img ? `<img src="${BC.imgUrl}" alt="">` : '') + (esc(bcText(f?.names)) || '<span style="color:var(--mut)">문구를 입력하면 여기에 보입니다</span>');
     const bb = $('#bcby'); if (bb) bb.textContent = BC.img ? '사진 문자(MMS)' : by > 90 ? `장문 · ${by}바이트` : `단문 · ${by}/90바이트`;
     const go = $('#bcgo'); if (go) { const off = !T.phones.length || (!BC.body.trim() && !BC.img); go.disabled = off; go.style.opacity = off ? .5 : 1; } }
+  if (id === 'bcx') { BC.extra = e.target.value; const T = bcTargets();
+    $('#bcxs').innerHTML = bcExStat(); $('#bcsum').innerHTML = bcSum(T);
+    const go = $('#bcgo'); if (go) { const off = !T.phones.length || (!BC.body.trim() && !BC.img); go.disabled = off; go.style.opacity = off ? .5 : 1; go.textContent = T.phones.length ? T.phones.length + '명에게 보내기' : '받는 사람을 골라 주세요'; } }
   if (id === 'bcq') { BC.q = e.target.value.trim(); const pos = e.target.selectionStart; bcRedraw(); setTimeout(() => { const q = $('#bcq'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }, 0); }
 });
 document.addEventListener('change', async e => {
