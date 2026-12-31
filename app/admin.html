@@ -170,6 +170,12 @@ td small{display:block;color:var(--mut);font-size:11px}
 .sl .g{margin-left:auto;font-size:12px;color:var(--mut)}
 .sum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:light-dark(#f4f6fd,#1c2342);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
 .sum b{font-size:18px;color:light-dark(var(--navy),var(--gold))}
+.tow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tow .ql{margin:0}
+.seg{display:inline-flex;background:light-dark(#eef0f6,#1c2340);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.tow .g2{display:flex;gap:6px;align-items:center;font-size:13px;margin:0}
 .opt{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px}.opt label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}
 .bc textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;line-height:1.55;background:var(--bg);color:var(--ink);resize:vertical}
 .bc input[type=text],.bc select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);min-height:42px}
@@ -367,12 +373,13 @@ function csPrint() {
 }
 
 /* ── 단체 문자 보내기 ── */
-const BC = { sel: new Set(), g2: true, stu: false, title: '', body: '', ad: false, img: null, imgType: null, imgUrl: null, q: '', presets: [], adt: null, camps: null };
+const BC = { sel: new Set(), to: 'g', g2: true, stu: false, title: '', body: '', ad: false, img: null, imgType: null, imgUrl: null, q: '', presets: [], adt: null, camps: null };
 const bcBytes = t => [...t].reduce((n, c) => n + (c.charCodeAt(0) > 127 ? 2 : 1), 0);
 function bcTargets() {
   const L = D.students.filter(s => BC.sel.has(s.id)), m = new Map();
   const add = (ph, name, who) => { if (!ph) return; const x = m.get(ph) || { who, names: new Set() }; x.names.add(name); m.set(ph, x); };
-  L.forEach(s => { add(s.guardian_phone, s.name, '보호자'); if (BC.g2) add(s.guardian_phone2, s.name, '보호자'); if (BC.stu) add(s.student_phone, s.name, '학생'); });
+  BC.stu = BC.to !== 'g'; const gOn = BC.to !== 's';
+  L.forEach(s => { if (gOn) add(s.guardian_phone, s.name, '보호자'); if (gOn && BC.g2) add(s.guardian_phone2, s.name, '보호자'); if (BC.stu) add(s.student_phone, s.name, '학생'); });
   return { students: L, phones: [...m.entries()].map(([ph, x]) => ({ ph, who: x.who, names: [...x.names].join('·') })) };
 }
 function bcText(names) {
@@ -417,8 +424,9 @@ async function bcView(reload = true) {
     <div class="ql">학년</div><div class="qk">${grades.map(g => `<button data-bcg="${g}" class="${allOn(inGrade(g)) ? 'on' : ''}">${g}<small>${inGrade(g).length}</small></button>`).join('')}</div>
     <div class="ql">반</div><div class="qk">${usedCls.map(c => `<button data-bcc="${c.id}" class="${clsKey(c)} ${allOn(inCls(c.id)) ? 'on' : ''}">${esc(c.name.match(/^(초|중|고)\d/) ? c.name.slice(0, 2) + ' ' + clsLabel(c) : clsLabel(c))}<small>${inCls(c.id).length}</small></button>`).join('')}</div>
     <input type="text" id="bcq" placeholder="학생 이름 검색" value="${esc(BC.q)}" aria-label="학생 이름 검색">
-    <div class="sl">${L.map(s => `<label><input type="checkbox" data-bcs="${s.id}" ${BC.sel.has(s.id) ? 'checked' : ''}>${esc(s.name)}<span class="g">${esc(s.grade || '')}${!s.guardian_phone && !s.guardian_phone2 ? ' · 보호자 번호 없음' : ''}</span></label>`).join('') || '<p class="empty" style="padding:10px">검색 결과가 없습니다</p>'}</div>
-    <div class="opt"><label><input type="checkbox" id="bcg2" ${BC.g2 ? 'checked' : ''}> 보호자2에게도</label><label><input type="checkbox" id="bcstu" ${BC.stu ? 'checked' : ''}> 학생에게도</label></div>
+    <div class="sl">${L.map(s => `<label><input type="checkbox" data-bcs="${s.id}" ${BC.sel.has(s.id) ? 'checked' : ''}>${esc(s.name)}<span class="g">${esc(s.grade || '')}${BC.to !== 's' && !s.guardian_phone && !s.guardian_phone2 ? ' · 보호자 번호 없음' : ''}${BC.to !== 'g' && !s.student_phone ? ' · 학생 번호 없음' : ''}</span></label>`).join('') || '<p class="empty" style="padding:10px">검색 결과가 없습니다</p>'}</div>
+    <div class="tow"><span class="ql">받는 사람</span><div class="seg">${[['g', '학부모만'], ['s', '학생만'], ['a', '학부모 + 학생']].map(([k, t]) => `<button data-bcto="${k}" aria-pressed="${BC.to === k}">${t}</button>`).join('')}</div>
+      ${BC.to !== 's' ? `<label class="g2"><input type="checkbox" id="bcg2" ${BC.g2 ? 'checked' : ''}> 보호자2에게도</label>` : ''}</div>
     <div class="sum">학생 <b>${T.students.length}</b>명 → 받는 번호 <b>${T.phones.length}</b>개<span style="color:var(--mut);font-size:12px">형제 학부모 번호는 한 번만 보냅니다</span></div>
    </section>
    <section class="panel"><h3>문자 내용</h3>
@@ -459,7 +467,7 @@ function bcConfirm() {
   const T = bcTargets(), first = T.phones[0];
   const d = document.createElement('div'); d.className = 'dlg';
   d.innerHTML = `<div><h3>${T.phones.length}명에게 보낼까요?</h3>
-    <div style="font-size:14px;color:var(--mut)">학생 ${T.students.length}명 · 보호자 ${T.phones.filter(p => p.who === '보호자').length}명${BC.stu ? ` · 학생 ${T.phones.filter(p => p.who === '학생').length}명` : ''}${BC.ad ? ' · <b style="color:#b8902f">광고 문자</b>' : ''}${BC.img ? ' · 사진 첨부' : ''}</div>
+    <div style="font-size:14px;color:var(--mut)">학생 ${T.students.length}명 선택 · <b>${({ g: '학부모만', s: '학생만', a: '학부모 + 학생' })[BC.to]}</b>${BC.to !== 's' ? ` · 보호자 ${T.phones.filter(p => p.who === '보호자').length}명` : ''}${BC.to !== 'g' ? ` · 학생 ${T.phones.filter(p => p.who === '학생').length}명` : ''}${BC.ad ? ' · <b style="color:#b8902f">광고 문자</b>' : ''}${BC.img ? ' · 사진 첨부' : ''}</div>
     <div class="bubble">${BC.img ? `<img src="${BC.imgUrl}" alt="">` : ''}${esc(bcText(first?.names))}</div>
     <div style="font-size:12px;color:var(--mut);margin-top:8px">1분에 20건씩 천천히 보냅니다 (약 ${Math.max(1, Math.ceil(T.phones.length / 20))}분). 그동안 대표폰이 켜져 있어야 합니다.</div>
     <div class="row2"><button class="ghost" id="dlgno">취소</button><button class="sbtn" id="dlgok">보내기</button></div></div>`;
@@ -467,7 +475,7 @@ function bcConfirm() {
   d.querySelector('#dlgno').onclick = () => d.remove();
   d.querySelector('#dlgok').onclick = async e => {
     e.target.disabled = true; e.target.textContent = '보내는 중…';
-    const { data, error } = await sb.rpc('queue_broadcast', { p_students: [...BC.sel], p_guardian2: BC.g2, p_students_too: BC.stu, p_title: BC.title || null, p_body: BC.body, p_is_ad: BC.ad, p_image_b64: BC.img, p_image_type: BC.imgType });
+    const { data, error } = await sb.rpc('queue_broadcast', { p_students: [...BC.sel], p_guardian2: BC.g2, p_students_too: BC.to !== 'g', p_guardians: BC.to !== 's', p_title: BC.title || null, p_body: BC.body, p_is_ad: BC.ad, p_image_b64: BC.img, p_image_type: BC.imgType });
     d.remove();
     if (error) return alert(error.message);
     const r = (data || [])[0];
@@ -491,7 +499,6 @@ document.addEventListener('change', async e => {
   const t = e.target;
   if (t.dataset.bcs) { t.checked ? BC.sel.add(t.dataset.bcs) : BC.sel.delete(t.dataset.bcs); bcRedraw(); }
   else if (t.id === 'bcg2') { BC.g2 = t.checked; bcRedraw(); }
-  else if (t.id === 'bcstu') { BC.stu = t.checked; bcRedraw(); }
   else if (t.id === 'bcad') { BC.ad = t.checked; bcRedraw(); }
   else if (t.id === 'bcp' && t.value) { const p = BC.presets.find(x => x.id === t.value); if (p) { BC.body = p.body; BC.title = p.title; BC.ad = p.is_ad; } bcRedraw(); }
   else if (t.id === 'bcimg' && t.files[0]) { try { await bcImage(t.files[0]); } catch { alert('이미지를 읽지 못했습니다.'); } bcRedraw(); }
@@ -631,6 +638,7 @@ document.addEventListener('click', async e => {
   if (S.tab === 'bc') {
     const ids = x => x.forEach(i => BC.sel.add(i)), off = x => x.forEach(i => BC.sel.delete(i));
     const tog = x => x.length && x.every(i => BC.sel.has(i)) ? off(x) : ids(x);
+    if (b.dataset.bcto) { BC.to = b.dataset.bcto; return bcRedraw(); }
     if (b.dataset.bcall !== undefined) { tog(D.students.map(s => s.id)); return bcRedraw(); }
     if (b.dataset.bcclear !== undefined) { BC.sel.clear(); return bcRedraw(); }
     if (b.dataset.bcg) { tog(D.students.filter(s => s.grade === b.dataset.bcg).map(s => s.id)); return bcRedraw(); }
